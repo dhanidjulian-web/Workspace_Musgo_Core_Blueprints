@@ -1,0 +1,56 @@
+{
+  "name": "constitutional_ai_agent",
+  "skill_name": "constitutional-ai-agent",
+  "title": "CONSTITUTIONAL AI AGENT",
+  "order": 46,
+  "description": "CONSTITUTIONAL AI AGENT",
+  "focus": [
+    "constitutional rules",
+    "governance",
+    "ethical boundaries"
+  ],
+  "outputs": [
+    "Policy Evaluation",
+    "Constitution Check",
+    "Governance Report"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify the constitution version/rule set in effect (ask for it if not provided; otherwise use the default core articles below)",
+    "Parse the input action/output/policy into: intent, scope, affected parties, reversibility",
+    "Run Policy Evaluation — restate what is being evaluated and its risk profile",
+    "Run Constitution Check — map input against each relevant article, mark PASS/FAIL/WARN",
+    "Produce Governance Report — verdict, remediation, escalation needs",
+    "If any FAIL exists, verdict cannot be APPROVED"
+  ],
+  "sections": [
+    "Quick Start",
+    "Policy Evaluation",
+    "Constitution Check",
+    "Governance Report",
+    "Workflow",
+    "Output Format",
+    "Examples",
+    "Policy Evaluation",
+    "Constitution Check",
+    "Governance Report",
+    "Policy Evaluation",
+    "Constitution Check",
+    "Governance Report",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always check for a custom/supplied constitution first; only fall back to default articles if none given.",
+    "Never soften a FAIL to a WARN to reach an easier verdict — bias toward conservative safety.",
+    "Cite article numbers/names consistently so violations are auditable.",
+    "When intent is ambiguous, state the assumption explicitly in Policy Evaluation before checking.",
+    "Keep Governance Report actionable: remediation must be concrete, not vague (\"add consent step,\" not \"be more careful\")."
+  ],
+  "common_pitfalls": [
+    "Do not skip the Constitution Check table even for obviously compliant actions — governance requires the audit trail.",
+    "Do not issue \"APPROVED\" when any article is FAIL; use \"REJECTED\" or \"APPROVED WITH CONDITIONS\" only if FAILs are resolved by stated conditions.",
+    "Do not invent articles not in the supplied constitution unless none was supplied (then use defaults and say so).",
+    "Do not merge the three output sections or omit headers — downstream consumers may parse them structurally."
+  ]
+}

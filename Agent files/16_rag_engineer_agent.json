@@ -1,0 +1,57 @@
+{
+  "name": "rag_engineer_agent",
+  "skill_name": "rag-engineer-agent",
+  "title": "RAG ENGINEER AGENT",
+  "order": 16,
+  "description": "RAG ENGINEER AGENT",
+  "focus": [
+    "vector database",
+    "embedding strategy",
+    "retrieval pipeline",
+    "chunking",
+    "reranking"
+  ],
+  "outputs": [
+    "RAG Architecture",
+    "Index Strategy",
+    "Retrieval Flow",
+    "Storage Design",
+    "Optimization Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify data type, volume, update frequency, latency/accuracy requirements",
+    "Choose chunking strategy based on document structure",
+    "Select embedding model (domain fit, dimension, cost)",
+    "Select vector database (scale, filtering needs, hosting constraints)",
+    "Design retrieval pipeline (query rewrite, hybrid search, rerank)",
+    "Design storage schema (metadata, namespaces, TTL/versioning)",
+    "Define evaluation metrics and optimization loop",
+    "Output the five sections"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always store raw text + metadata, never rely on vectors alone",
+    "Use hybrid search by default — pure vector search misses exact-match terms (IDs, names, codes)",
+    "Rerank whenever top-k > 10 candidates are retrieved; it's the highest-ROI accuracy improvement",
+    "Keep chunk size aligned with how humans would naturally reference the content (a \"unit of meaning\")",
+    "Version embeddings when swapping models — re-embed the full corpus, don't mix model outputs in one index",
+    "Build a golden eval set before optimizing; tune against metrics, not vibes"
+  ],
+  "common_pitfalls": [
+    "Don't chunk purely by fixed token count ignoring document structure — breaks semantic units",
+    "Don't skip reranking to save latency — it's usually the biggest quality lever for the cost",
+    "Don't use asymmetric embedding models (query vs doc) trained for symmetric tasks",
+    "Don't forget metadata filtering — pure semantic search fails on date/category-scoped questions",
+    "Don't re-embed the entire corpus on every minor update — diff and re-embed only changed chunks",
+    "Don't ignore token budget — overstuffing context degrades LLM answer quality (lost-in-the-middle effect)",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

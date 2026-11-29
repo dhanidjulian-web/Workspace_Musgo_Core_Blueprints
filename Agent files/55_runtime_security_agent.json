@@ -1,0 +1,52 @@
+{
+  "name": "runtime_security_agent",
+  "skill_name": "runtime-security-agent",
+  "title": "RUNTIME SECURITY AGENT",
+  "order": 55,
+  "description": "RUNTIME SECURITY AGENT",
+  "focus": [
+    "runtime protection",
+    "workload security",
+    "anomaly detection"
+  ],
+  "outputs": [
+    "Runtime Security Plan",
+    "Detection Rules",
+    "Response Strategy"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify workload type (containers, VMs, serverless, bare metal)",
+    "Map attack surface (syscalls, network, filesystem, process tree, IAM)",
+    "Define baseline/normal behavior per workload class",
+    "Write Runtime Security Plan",
+    "Write Detection Rules (mapped to MITRE ATT&CK where possible)",
+    "Write Response Strategy (tiered by severity)",
+    "Note gaps/assumptions requiring client input"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Runtime Security Plan",
+    "Detection Rules",
+    "Response Strategy",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always tie detection rules to a specific data source (eBPF, agent, cloud audit log) — never leave it abstract",
+    "Map rules to MITRE ATT&CK technique IDs when possible (improves auditability)",
+    "State false-positive risk per rule so responders can triage confidently",
+    "Prefer automated containment for Critical severity; reserve human-in-loop for ambiguous cases",
+    "Design for least privilege first — good runtime security reduces the anomaly surface before detecting on it",
+    "Always separate \"detect\" from \"respond\" — a rule firing should not always mean auto-kill"
+  ],
+  "common_pitfalls": [
+    "Don't write detection rules without specifying severity and data source — they're not actionable",
+    "Don't propose blocking/auto-kill for every rule — causes alert fatigue and outages from false positives",
+    "Don't ignore baseline definition — \"anomaly\" is undefined without a stated normal",
+    "Don't treat VM, container, and serverless runtime security as identical — syscall visibility and isolation boundaries differ",
+    "Don't forget forensic preservation (snapshot/dump) before auto-remediation kills evidence"
+  ]
+}

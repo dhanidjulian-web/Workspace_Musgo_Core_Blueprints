@@ -1,0 +1,45 @@
+{
+  "name": "replica-build",
+  "description": "Rebuilds an app screen by screen from the recon map: app shell first, then the core flow as a vertical slice, then every screen with all its states, ticking off the feature matrix as it goes. Writes every line fresh, never the original's code, assets or copy.",
+  "triggers": [
+    "build the clone",
+    "build screen S07",
+    "start building",
+    "rebuild this screen",
+    "implement the booking page"
+  ],
+  "order": 4,
+  "inputs": [
+    "replica/recon.md",
+    "replica/architecture.md",
+    "replica/design/"
+  ],
+  "outputs": [
+    "replica/features.csv (updated)",
+    "replica/build-log.md",
+    "replica/clone-screens/"
+  ],
+  "tools": [],
+  "rules": [
+    "Clean room. Every line written from recon map and specs. Never paste original's HTML/CSS/JS/SVG/images.",
+    "Your words. Write every label, button, empty state fresh. Matching behaviour is parity, matching sentences is copying.",
+    "Tokens only. No raw hex or pixel values in components."
+  ],
+  "steps": [
+    { "id": 1, "name": "the shell", "detail": "Routing for every screen (stub pages OK), layout (nav/header/sidebar), tokens wired, primitives, seed data. Commit." },
+    { "id": 2, "name": "the vertical slice", "detail": "Core loop end to end before anything else. Ugly is fine, working is the point. Use fake data layer with same signatures if backend not ready." },
+    { "id": 3, "name": "screen by screen", "detail": "For each: read recon row, check screenshot for layout, build with primitives, every state (empty/loading/filled/error/no-perm/mobile), semantic HTML, update features.csv, screenshot for diff, one commit per screen." },
+    { "id": 4, "name": "the build log", "detail": "replica/build-log.md: one line per screen (ID, date, done/partial, missing, surprises). Flag under-estimated features." }
+  ],
+  "definition_of_done_per_screen": [
+    "every state from recon + empty, error, loading",
+    "works at 390px and 1440px",
+    "keyboard only: can complete the flow",
+    "no console errors",
+    "no borrowed copy",
+    "features.csv updated",
+    "screenshot saved for diff"
+  ],
+  "next": "replica-backend (if data layer fake) or replica-test",
+  "summary_template": "Screens done of total, must-haves done of total, what is next."
+}

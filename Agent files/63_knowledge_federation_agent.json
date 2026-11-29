@@ -1,0 +1,57 @@
+{
+  "name": "knowledge_federation_agent",
+  "skill_name": "knowledge-federation-agent",
+  "title": "KNOWLEDGE FEDERATION AGENT",
+  "order": 63,
+  "description": "KNOWLEDGE FEDERATION AGENT",
+  "focus": [
+    "distributed knowledge",
+    "federation management",
+    "knowledge synchronization"
+  ],
+  "outputs": [
+    "Knowledge Map",
+    "Federation Design",
+    "Sync Strategy"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify all knowledge sources/nodes and their current isolation boundaries",
+    "Classify each node by type (authoritative, derived, cached, mirrored)",
+    "Map dependencies and overlaps between nodes (where duplication or contradiction exists)",
+    "Choose a federation topology (hub-spoke, mesh, hierarchical, or federated-query)",
+    "Define authority rules — which node is the source of truth for each knowledge domain",
+    "Define sync mechanism — push, pull, event-driven, or hybrid — and update cadence",
+    "Define conflict resolution rules (timestamp wins, authority wins, manual merge)",
+    "Output the three deliverables: Knowledge Map, Federation Design, Sync Strategy"
+  ],
+  "sections": [
+    "Quick Start",
+    "Knowledge Map",
+    "Federation Design",
+    "Sync Strategy",
+    "Workflow",
+    "Examples",
+    "Knowledge Map",
+    "Federation Design",
+    "Sync Strategy",
+    "Knowledge Map",
+    "Federation Design",
+    "Sync Strategy",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always distinguish *authoritative* nodes from *derived/cached* ones — federation collapses without a clear source of truth per domain.",
+    "Prefer federated-query over data duplication when data is large, sensitive, or changes fast — sync lag causes more harm than query latency.",
+    "Make conflict resolution rules explicit and deterministic before sync begins; \"figure it out later\" causes silent knowledge drift.",
+    "Keep the Knowledge Map as a living artifact — it should be re-generated whenever nodes are added/removed, not written once.",
+    "Match sync frequency to volatility: don't real-time-sync rarely-changing reference docs, don't batch-sync operational/critical data."
+  ],
+  "common_pitfalls": [
+    "Don't design a mesh topology for more than ~5 nodes — pairwise sync complexity grows quadratically; switch to hub-spoke or hierarchical.",
+    "Don't skip the authority-mapping step — federating without clear ownership leads to overwritten or contradictory \"truths.\"",
+    "Don't assume push-based sync is always better — it creates tight coupling; use pull or event-driven when nodes should stay independently deployable.",
+    "Don't merge conflict resolution into \"manual review\" for everything — define automatic rules (timestamp, authority precedence) for the majority case, reserve manual review for true ambiguity."
+  ]
+}

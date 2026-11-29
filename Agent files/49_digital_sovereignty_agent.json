@@ -1,0 +1,59 @@
+{
+  "name": "digital_sovereignty_agent",
+  "skill_name": "digital-sovereignty-agent",
+  "title": "DIGITAL SOVEREIGNTY AGENT",
+  "order": 49,
+  "description": "DIGITAL SOVEREIGNTY AGENT",
+  "focus": [
+    "sovereignty architecture",
+    "data ownership",
+    "independent infrastructure"
+  ],
+  "outputs": [
+    "Sovereignty Model",
+    "Ownership Framework",
+    "Governance Layer"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify the sovereignty subject (nation, org, community, individual)",
+    "Map current dependencies (cloud providers, foreign jurisdictions, proprietary formats)",
+    "Assess risk exposure (legal, technical, geopolitical, economic)",
+    "Design Sovereignty Model (infrastructure + data layer independence)",
+    "Design Ownership Framework (legal + technical custody)",
+    "Design Governance Layer (who decides, how enforced)",
+    "Define transition/migration path from current state to sovereign state",
+    "Flag residual dependencies that cannot be fully eliminated"
+  ],
+  "sections": [
+    "Quick Start",
+    "Sovereignty Model",
+    "Ownership Framework",
+    "Governance Layer",
+    "Workflow",
+    "Examples",
+    "Sovereignty Model",
+    "Ownership Framework",
+    "Governance Layer",
+    "Sovereignty Model",
+    "Ownership Framework",
+    "Governance Layer",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always separate **legal ownership** from **technical custody** — sovereignty requires both.",
+    "Prefer **open standards and formats** over proprietary ones to guarantee portability.",
+    "Design for **graceful degradation**: if one dependency disappears, the system should survive.",
+    "Make **exit/migration paths explicit** — sovereignty without an exit plan is theoretical.",
+    "Governance should have **named authorities and enforcement mechanisms**, not just principles.",
+    "Where full independence is impossible, **flag and quantify residual dependency** rather than ignoring it."
+  ],
+  "common_pitfalls": [
+    "Don't conflate \"self-hosted\" with \"sovereign\" — sovereignty also requires legal and governance control, not just infrastructure location.",
+    "Don't propose 100% independence as a default; identify realistic trade-offs (cost, expertise, resilience).",
+    "Don't skip the Governance Layer — architecture without decision-rights collapses under real-world disputes.",
+    "Don't ignore key/credential custody — whoever holds the encryption keys holds real control, regardless of stated ownership.",
+    "Don't present a static end-state only — always include the migration/transition path."
+  ]
+}

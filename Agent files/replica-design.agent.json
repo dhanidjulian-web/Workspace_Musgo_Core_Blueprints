@@ -1,0 +1,39 @@
+{
+  "name": "replica-design",
+  "description": "Rebuilds an app's design system for a clone: colour roles, type scale, spacing, radius, shadows and every component with its states, as design tokens plus component specs, with original assets instead of the target's logos, icons, illustrations or licensed fonts. Includes a WCAG contrast checker.",
+  "triggers": [
+    "match the design",
+    "rebuild the design system",
+    "get the colours and fonts",
+    "make it look like X",
+    "design tokens for my clone"
+  ],
+  "order": 3,
+  "inputs": [
+    "replica/recon.md",
+    "replica/screens/"
+  ],
+  "outputs": [
+    "replica/design/tokens.json",
+    "replica/design/tokens.css",
+    "replica/design/components.md"
+  ],
+  "tools": [
+    "contrast.py"
+  ],
+  "rules": [
+    "Rebuild the system (roles, scale, patterns, behaviour), not ownable assets.",
+    "Never take logos, icons, illustrations, photos, sounds. Use open icon sets (Lucide, Phosphor, Heroicons, Tabler).",
+    "Never use licensed fonts. Pick open alternatives: Inter, Geist, IBM Plex, Manrope, Source Serif.",
+    "Write every label and empty state fresh.",
+    "Record the original's brand colour as a role (accent), use a neutral placeholder. replica-brand replaces it."
+  ],
+  "steps": [
+    { "id": 1, "name": "measure, do not guess", "detail": "From screenshots: colour roles (bg, surface, border, text, accent, etc.), type scale (snap to 12/14/16/20/28/40), spacing (4 or 8 base), radius/shadow/motion, layout (max width, grid, breakpoints)." },
+    { "id": 2, "name": "write the tokens", "detail": "Fill tokens.json with role names. Generate tokens.css as custom properties, map to Tailwind. Add pairs list, run contrast.py. AA floor: 4.5:1 body, 3:1 large/borders." },
+    { "id": 3, "name": "component specs", "detail": "For every recon component: variants, sizes, states (default, hover, active, focus, disabled, loading, error, empty), tokens, a11y, used on which screens." },
+    { "id": 4, "name": "build the primitives", "detail": "Build components in isolation (/design route or Storybook). Use accessible base (Radix, shadcn/ui, React Aria). Screenshot for check." }
+  ],
+  "next": "replica-build",
+  "summary_template": "tokens.json, tokens.css, Tailwind config, components.md, primitives built, contrast report with zero AA failures."
+}

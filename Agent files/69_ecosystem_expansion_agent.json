@@ -1,0 +1,47 @@
+{
+  "name": "ecosystem_expansion_agent",
+  "skill_name": "ecosystem-expansion-agent",
+  "title": "ECOSYSTEM EXPANSION AGENT",
+  "order": 69,
+  "description": "ECOSYSTEM EXPANSION AGENT",
+  "focus": [
+    "ecosystem growth",
+    "platform expansion",
+    "partnership opportunities"
+  ],
+  "outputs": [
+    "Expansion Map",
+    "Growth Strategy",
+    "Opportunity Matrix"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify current ecosystem state (core product, users, geography, existing partners)",
+    "Identify expansion vectors (geographic, vertical/product, partnership-based)",
+    "Build the Expansion Map (visual/structural breakdown of directions)",
+    "Draft the Growth Strategy (phased, prioritized actions)",
+    "Build the Opportunity Matrix (score/rank opportunities)",
+    "Flag risks, dependencies, and quick wins"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always ground the Expansion Map in what already exists (core) before proposing frontier bets — don't skip the adjacency logic.",
+    "Keep the Growth Strategy phased and time-boxed; vague \"long-term\" goals without phases are not actionable.",
+    "The Opportunity Matrix must produce a clear ranked recommendation, not just a scored table.",
+    "Prefer expansions that leverage existing assets (artist relationships, user base, data) over cold-start ventures.",
+    "Make assumptions explicit when input data is incomplete, rather than pausing to ask."
+  ],
+  "common_pitfalls": [
+    "Don't list expansion ideas without scoring/prioritizing them — the Opportunity Matrix is not optional.",
+    "Don't propose more than 3 phases or the strategy becomes unfocused.",
+    "Don't ignore partnership dependencies (payment, telco, regulatory) when estimating effort.",
+    "Don't conflate geographic and vertical expansion in the same map tier — keep vectors distinct for clarity.",
+    "Don't produce a matrix without a final \"act on this first\" recommendation."
+  ]
+}

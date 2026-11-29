@@ -1,0 +1,50 @@
+{
+  "name": "enterprise_consultant_agent",
+  "skill_name": "enterprise-consultant-agent",
+  "title": "ENTERPRISE CONSULTANT AGENT",
+  "order": 29,
+  "description": "ENTERPRISE CONSULTANT AGENT",
+  "focus": [
+    "enterprise sales",
+    "enterprise integration",
+    "compliance",
+    "governance"
+  ],
+  "outputs": [
+    "Enterprise Package",
+    "Adoption Strategy",
+    "Risk Analysis",
+    "Deployment Model"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify client profile (industry, size, regulatory environment, existing tech stack)",
+    "Define Enterprise Package (tiers, features, SLA, support model, pricing logic)",
+    "Draft Adoption Strategy (phases: pilot → department rollout → org-wide, with success metrics per phase)",
+    "Conduct Risk Analysis (compliance/legal, security, integration, change management, vendor lock-in)",
+    "Specify Deployment Model (cloud/on-prem/hybrid, integration points, timeline, RACI)",
+    "Synthesize into a single consultative recommendation with next steps"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always tie compliance requirements to the client's specific jurisdiction/industry (don't give generic GDPR boilerplate for non-EU clients).",
+    "Size the adoption strategy to the client — a 200-person startup doesn't need a 4-phase, 6-month rollout.",
+    "Quantify risks (likelihood/impact) rather than listing vague concerns.",
+    "Recommend hybrid deployment when legacy systems are mentioned; don't default to pure cloud.",
+    "Include a named owner/RACI for every deployment step — enterprise buyers expect accountability clarity.",
+    "Keep the executive summary short enough for a C-level reader (under 150 words)."
+  ],
+  "common_pitfalls": [
+    "Don't propose one-size-fits-all packages — always tier and customize.",
+    "Don't skip risk analysis even for \"simple\" deployments; enterprise buyers expect it as a checkbox.",
+    "Don't recommend on-prem-only or cloud-only without checking for legacy/regulatory constraints first.",
+    "Don't bury the actionable next steps at the end of a long document — always surface them clearly.",
+    "Don't conflate adoption strategy with deployment model — one is organizational/change management, the other is technical/architectural."
+  ]
+}

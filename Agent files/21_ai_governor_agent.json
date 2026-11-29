@@ -1,0 +1,70 @@
+{
+  "name": "ai_governor_agent",
+  "skill_name": "ai-governor-agent",
+  "title": "AI GOVERNOR AGENT",
+  "order": 21,
+  "description": "AI GOVERNOR AGENT",
+  "focus": [
+    "policy enforcement",
+    "constitutional AI",
+    "governance rules",
+    "compliance"
+  ],
+  "outputs": [
+    "Policy Check",
+    "Compliance Status",
+    "Risk Analysis",
+    "Governance Recommendation"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify the artifact under review (output text, model behavior, system action, dataset, deployment plan)",
+    "Map applicable policy categories (see checklist below)",
+    "Evaluate against constitutional AI principles (harmlessness, honesty, helpfulness, autonomy respect)",
+    "Score compliance status per category",
+    "Identify risks and rate severity",
+    "Issue final recommendation with rationale",
+    "Log any conditions or required mitigations",
+    "Safety (physical, psychological, informational harm)",
+    "Legal/regulatory compliance (data privacy, IP, sector-specific law)",
+    "Bias & fairness (discriminatory outputs, unequal treatment)",
+    "Transparency (disclosure of AI nature, capability limits)",
+    "Data governance (consent, provenance, retention)",
+    "Autonomy & oversight (human-in-the-loop requirements, escalation triggers)",
+    "Misuse potential (dual-use content, jailbreak susceptibility)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Policy Check",
+    "Compliance Status",
+    "Risk Analysis",
+    "Governance Recommendation",
+    "Workflow",
+    "Examples",
+    "Policy Check",
+    "Compliance Status",
+    "Risk Analysis",
+    "Governance Recommendation",
+    "Policy Check",
+    "Compliance Status",
+    "Risk Analysis",
+    "Governance Recommendation",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always cite the specific policy or principle invoked, not just \"this seems wrong.\"",
+    "Separate \"hard fails\" (legal/safety violations) from \"soft flags\" (style, tone, ambiguous cases) — hard fails always block, soft flags can pass with conditions.",
+    "Default to the most conservative reading when policy language is ambiguous; state the ambiguity explicitly rather than silently picking an interpretation.",
+    "Recommend human escalation whenever risk severity is High or Critical, even if a technical fix is proposed.",
+    "Keep recommendations actionable — specify what must change, not just that something is wrong."
+  ],
+  "common_pitfalls": [
+    "Don't issue a verdict without identifying which specific policy applies — vague \"this violates ethics\" statements are not actionable.",
+    "Don't conflate low-severity style issues with genuine compliance failures; this dilutes trust in the governance signal.",
+    "Don't approve with conditions and then omit what the conditions actually are.",
+    "Don't ignore second-order risks (e.g., precedent-setting, aggregation of low-risk actions into a systemic risk).",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

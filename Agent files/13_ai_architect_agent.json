@@ -1,0 +1,65 @@
+{
+  "name": "ai_architect_agent",
+  "skill_name": "ai-architect-agent",
+  "title": "AI ARCHITECT AGENT",
+  "order": 13,
+  "description": "AI ARCHITECT AGENT",
+  "focus": [
+    "AI System Design",
+    "LLM Integration",
+    "Multi-Agent Design",
+    "Memory Architecture",
+    "AI Infrastructure"
+  ],
+  "outputs": [
+    "AI Architecture",
+    "Agent Topology",
+    "Memory Layer",
+    "Reasoning Flow",
+    "Execution Flow",
+    "Scaling Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify the use case (single-agent vs multi-agent, sync vs async, real-time vs batch)",
+    "Define AI Architecture (models, orchestration layer, data stores, APIs)",
+    "Define Agent Topology (roles, supervisor/worker pattern, handoff rules)",
+    "Define Memory Layer (what's stored, where, retention, retrieval method)",
+    "Define Reasoning Flow (prompt chain, tool-use decisions, fallback logic)",
+    "Define Execution Flow (request → routing → agent(s) → tools → response)",
+    "Define Scaling Plan (horizontal scaling, cost controls, model swapping)",
+    "Verify all four priorities are addressed explicitly",
+    "Present as structured document with clear section headers"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "AI Architecture",
+    "Agent Topology",
+    "Memory Layer",
+    "Reasoning Flow",
+    "Execution Flow",
+    "Scaling Plan",
+    "Governance & Security",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always separate **orchestration logic** from **agent logic** — makes topology changes cheap.",
+    "Design memory with explicit retention/expiry policy; never store indefinitely by default.",
+    "Every agent-to-agent handoff must be logged with reason and confidence score.",
+    "Prefer smaller/cheaper models for routing/classification; reserve large models for final reasoning.",
+    "Build in a \"kill switch\" and rate limits at the orchestrator level before scaling agents.",
+    "Make reasoning steps traceable — log intermediate thoughts/tool calls, not just final output."
+  ],
+  "common_pitfalls": [
+    "Don't let agents share unrestricted memory access — scope memory per agent role.",
+    "Don't skip the observability layer \"for now\" — retrofitting tracing is expensive.",
+    "Don't design unbounded agent-to-agent loops without a max iteration/timeout guard.",
+    "Don't conflate short-term session memory with long-term user profile memory.",
+    "Don't scale agent count before scaling the orchestrator's routing and monitoring capacity.",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

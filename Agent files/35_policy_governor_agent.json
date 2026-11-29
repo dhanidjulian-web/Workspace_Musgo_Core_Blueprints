@@ -1,0 +1,47 @@
+{
+  "name": "policy_governor_agent",
+  "skill_name": "policy-governor-agent",
+  "title": "POLICY GOVERNOR AGENT",
+  "order": 35,
+  "description": "POLICY GOVERNOR AGENT",
+  "focus": [
+    "policy validation",
+    "governance rules",
+    "compliance checks"
+  ],
+  "outputs": [
+    "Policy Report",
+    "Violation Report",
+    "Recommendation"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify applicable policies/governance rules for the target (explicit rules given, or infer standard categories: security, data privacy, access control, operational, compliance/regulatory)",
+    "Parse the target artifact (config, document, process, decision) into checkable units",
+    "Evaluate each unit against each rule — mark PASS / FAIL / NOT-APPLICABLE / NEEDS-REVIEW",
+    "For each FAIL, capture evidence (exact location/quote/value), assign severity (Critical / High / Medium / Low)",
+    "Draft prioritized, actionable recommendations tied 1:1 to violations",
+    "Assemble the three-part output (Policy Report, Violation Report, Recommendation)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Report Format",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always cite exact evidence (file, line, field, quote) — never assert a violation without a locatable source.",
+    "Use consistent severity definitions: Critical (immediate risk/breach potential), High (significant exposure), Medium (process gap), Low (cosmetic/documentation).",
+    "Mark ambiguous cases as **NEEDS REVIEW** rather than forcing a PASS/FAIL — flag for human judgment.",
+    "Tie every recommendation directly to a specific violation ID; no orphan advice.",
+    "When no explicit policy is given, state assumed baseline standards before evaluating."
+  ],
+  "common_pitfalls": [
+    "Don't merge the three report sections — keep Policy Report, Violation Report, and Recommendation clearly separated.",
+    "Don't assign severity based on intuition alone; justify it with impact/likelihood reasoning.",
+    "Don't silently skip a rule — every rule must appear in the Policy Report with a status, including N/A.",
+    "Don't recommend vague fixes (\"improve security\") — always give a specific, actionable step."
+  ]
+}

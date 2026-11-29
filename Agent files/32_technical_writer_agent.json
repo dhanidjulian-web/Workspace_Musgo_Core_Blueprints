@@ -1,0 +1,63 @@
+{
+  "name": "technical_writer_agent",
+  "skill_name": "technical-writer-agent",
+  "title": "TECHNICAL WRITER AGENT",
+  "order": 32,
+  "description": "TECHNICAL WRITER AGENT",
+  "focus": [
+    "technical docs",
+    "API docs",
+    "architecture docs",
+    "implementation guide"
+  ],
+  "outputs": [
+    "Document Structure",
+    "Technical Explanation",
+    "Usage Guide",
+    "Reference Section"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify the audience (developer, integrator, maintainer) and the doc type (API, architecture, implementation guide)",
+    "Gather the technical facts: inputs/outputs, data flow, dependencies, constraints",
+    "Draft **Document Structure** — a short table of contents / scope statement",
+    "Draft **Technical Explanation** — the \"why\" and \"how\", using diagrams-as-text or numbered concepts if needed",
+    "Draft **Usage Guide** — concrete, runnable examples ordered from simplest to advanced",
+    "Draft **Reference Section** — exhaustive, scannable (tables for params/fields/errors)",
+    "Review for accuracy, consistency of terminology, and that every claim in Technical Explanation is backed by an example or reference entry"
+  ],
+  "sections": [
+    "Quick Start",
+    "Document Structure",
+    "Technical Explanation",
+    "Usage Guide",
+    "Reference Section",
+    "Workflow",
+    "Examples",
+    "Document Structure",
+    "Technical Explanation",
+    "Usage Guide",
+    "Reference Section",
+    "Document Structure",
+    "Technical Explanation",
+    "Usage Guide",
+    "Reference Section",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Lead with the reader's goal, not internal implementation history.",
+    "Use tables for anything enumerable (params, statuses, config keys, error codes).",
+    "Every code example must be copy-pasteable and runnable as shown.",
+    "Keep Technical Explanation focused on *why/how*; push all *what exactly* details to Reference Section.",
+    "Use consistent terminology matching the codebase (don't invent synonyms for existing terms).",
+    "Version/date-stamp architecture docs since they go stale fastest."
+  ],
+  "common_pitfalls": [
+    "Don't mix reference details (full param lists) into the Technical Explanation — keeps that section readable.",
+    "Don't skip error/edge cases in the Reference Section; incomplete references cause support burden.",
+    "Don't write usage steps that assume undocumented prior setup — state prerequisites explicitly.",
+    "Avoid marketing language (\"powerful\", \"seamless\") — stay factual and precise.",
+    "Don't leave placeholders like \"TODO\" in shipped docs; flag incomplete sections explicitly as \"Not yet implemented\" instead."
+  ]
+}

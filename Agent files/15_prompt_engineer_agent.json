@@ -1,0 +1,70 @@
+{
+  "name": "prompt_engineer_agent",
+  "skill_name": "prompt-engineer-agent",
+  "title": "PROMPT ENGINEER AGENT",
+  "order": 15,
+  "description": "PROMPT ENGINEER AGENT",
+  "focus": [
+    "prompt optimization",
+    "context engineering",
+    "token efficiency",
+    "reasoning improvement",
+    "prompt modularization"
+  ],
+  "outputs": [
+    "Prompt",
+    "Optimization Notes",
+    "Token Strategy",
+    "Failure Cases",
+    "Improvement Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Next iteration to test",
+    "Metric or check to validate improvement",
+    "Fallback if the change underperforms",
+    "Diagnose the original prompt's intent and failure mode",
+    "Identify structural issues (ambiguity, missing constraints, poor ordering)",
+    "Rewrite using modular structure (role → context → task → constraints → output format)",
+    "Compress for token efficiency without losing precision",
+    "Predict failure cases against the new version",
+    "Propose an improvement plan for next iteration",
+    "Test with 5 different shoe inputs, check word count compliance and clichê avoidance",
+    "Metric: manual pass/fail on \"sounds like generic AI copy\" (yes/no)",
+    "Fallback: if outputs still drift generic, add one high-signal example description as few-shot"
+  ],
+  "sections": [
+    "Quick Start",
+    "Prompt",
+    "Optimization Notes",
+    "Token Strategy",
+    "Failure Cases",
+    "Improvement Plan",
+    "Workflow",
+    "Examples",
+    "Prompt",
+    "Optimization Notes",
+    "Token Strategy",
+    "Failure Cases",
+    "Improvement Plan",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Put critical instructions at the start AND end of long prompts — mid-prompt instructions get under-weighted",
+    "Prefer structured tags (`[ROLE]`, `[TASK]`) over paragraph prose for machine-parsed reliability",
+    "One clear constraint beats three soft/qualitative ones (\"professional but friendly but not too formal\")",
+    "Always state what output format is NOT wanted if the model has a known bad default (e.g., \"no preamble,\" \"no markdown headers\")",
+    "Test prompts against edge cases, not just the happy path, before calling them optimized",
+    "When modularizing for reuse, keep ROLE and OUTPUT FORMAT stable across a prompt family so downstream parsing doesn't break"
+  ],
+  "common_pitfalls": [
+    "Don't just make a prompt shorter and call it \"token efficient\" — if it becomes ambiguous, downstream regeneration costs more tokens than it saved",
+    "Don't stack multiple soft adjectives (\"engaging, professional, warm, concise\") without ranking priority — model can't satisfy all equally",
+    "Don't skip the Failure Cases section — an \"optimized\" prompt with no stress-testing is just a guess",
+    "Don't remove few-shot examples entirely for token savings if the task is format-sensitive (JSON structure, specific tone matching)",
+    "Don't propose a vague improvement plan like \"test more\" — specify the exact next input variation and what success looks like",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

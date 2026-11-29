@@ -1,0 +1,45 @@
+{
+  "name": "replica-diff",
+  "description": "Compares an app clone against the original: a feature parity score from the feature matrix (weighted by must, should, could) with the missing list in build order, plus a screenshot layout diff that ignores colour so a rebrand does not count against you. Two standard-library Python tools.",
+  "triggers": [
+    "how close is my clone",
+    "compare it to the original",
+    "what's missing",
+    "parity check",
+    "diff the screens",
+    "is it ready"
+  ],
+  "order": 7,
+  "inputs": [
+    "replica/features.csv",
+    "replica/screens/",
+    "replica/clone-screens/"
+  ],
+  "outputs": [
+    "replica/parity.md",
+    "replica/diffs/"
+  ],
+  "tools": [
+    "parity.py",
+    "imgdiff.py"
+  ],
+  "principles": [
+    "Parity means it does the same job, not that it looks the same.",
+    "Feature score is the number that matters. Layout score checks structure.",
+    "Deliberately ignores colour because replica-brand changes every colour.",
+    "Do not chase pixel parity with the original — its exact look is trade dress."
+  ],
+  "steps": [
+    { "id": 1, "name": "feature parity", "detail": "Ensure features.csv clone column is current. Run parity.py. Weights: must 3, should 2, could 1. Partial = half. Skip rows and added rows excluded. Must-haves not done = not shippable." },
+    { "id": 2, "name": "layout diff", "detail": "Same viewport (1440x900 / 390x844), same state for each key screen. Run imgdiff.py. Layout mode: edge maps, grid comparison, scores matches 90+, close 75+, partly 50+, different." },
+    { "id": 3, "name": "behaviour diff", "detail": "Walk each flow in both apps. Compare clicks to finish, error handling, persistence, emails. Write as: flow, original does, clone does, fix or keep." },
+    { "id": 4, "name": "the report", "detail": "replica/parity.md: overall score, feature score, layout score per screen, missing features in build order, behaviour differences, verdict." }
+  ],
+  "verdicts": {
+    "not_shippable": "any must-have missing, or any open S1 bug",
+    "shippable": "all must-haves done, feature score 80+, no open S1 or S2",
+    "better_than_original": "shippable plus fixes from replica-entrepreneur. This is the goal."
+  },
+  "next": "replica-build (for gaps) or replica-entrepreneur (if parity is there)",
+  "summary_template": "replica/parity.md, diff images, top five things to build next."
+}

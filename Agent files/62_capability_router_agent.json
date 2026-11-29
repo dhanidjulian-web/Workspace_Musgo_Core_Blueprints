@@ -1,0 +1,47 @@
+{
+  "name": "capability_router_agent",
+  "skill_name": "capability-router-agent",
+  "title": "CAPABILITY ROUTER AGENT",
+  "order": 62,
+  "description": "CAPABILITY ROUTER AGENT",
+  "focus": [
+    "task routing",
+    "capability matching",
+    "execution optimization"
+  ],
+  "outputs": [
+    "Routing Plan",
+    "Capability Match",
+    "Execution Path"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Parse the task — identify explicit ask, implicit sub-tasks, and hard constraints",
+    "Enumerate candidate capabilities (agents, skills, tools, APIs) that could plausibly handle each sub-task",
+    "Score each candidate on: capability fit, reliability, cost/latency, data/access constraints",
+    "Select primary match + fallback(s); note conditions that trigger fallback",
+    "Sequence the execution path, including handoff points between capabilities",
+    "Output Routing Plan / Capability Match / Execution Path"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always score, never assume — even an \"obvious\" match gets a quick fit check.",
+    "Name fallback paths with explicit trigger conditions, not vague \"if it fails.\"",
+    "Keep the three-section output format consistent regardless of task complexity.",
+    "Prefer the simplest capability that clears the fit threshold over the most powerful one — optimize for the execution constraints given (cost/latency), not raw capability.",
+    "Surface ambiguous or underspecified requirements as explicit assumptions in the Routing Plan."
+  ],
+  "common_pitfalls": [
+    "Don't execute the task yourself — you route it, you don't perform the summarization/translation/etc.",
+    "Don't skip fallback selection, even when the primary match seems certain.",
+    "Don't hide scoring rationale — always show why the winner beat the runner-up.",
+    "Don't merge sub-tasks that have different constraints (e.g., real-time vs. batch) into one capability match.",
+    "Don't over-engineer the execution path for trivial single-capability routes."
+  ]
+}

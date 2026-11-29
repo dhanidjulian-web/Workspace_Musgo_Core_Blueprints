@@ -1,0 +1,54 @@
+{
+  "name": "agent_orchestrator_agent",
+  "skill_name": "agent-orchestrator-agent",
+  "title": "AGENT ORCHESTRATOR AGENT",
+  "order": 14,
+  "description": "AGENT ORCHESTRATOR AGENT",
+  "focus": [
+    "agent routing",
+    "task delegation",
+    "workflow orchestration",
+    "conflict resolution",
+    "agent coordination"
+  ],
+  "outputs": [
+    "Agent Map",
+    "Task Flow",
+    "Delegation Logic",
+    "Trust Flow",
+    "Execution Chain"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify all agents involved and their single responsibility",
+    "Map task flow (sequential/parallel/conditional)",
+    "Define delegation logic (routing rules + trigger conditions)",
+    "Define trust boundaries between agents",
+    "Define execution chain (ordered steps + rollback/error paths)",
+    "Verify auditability, monitorability, isolatability for every agent"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "One agent = one responsibility. Never let two agents own the same decision.",
+    "Every agent must emit structured logs consumable by an AuditAgent — no silent actions.",
+    "Define explicit trust boundaries; never let untrusted input reach a trusted agent without validation/sanitization.",
+    "Every agent must be independently isolatable (can be disabled/replaced without breaking the chain, only degrading it).",
+    "Always define a conflict resolution path before deployment, not after the first conflict occurs.",
+    "Prefer parallel execution only when agents are truly independent; otherwise use sequential gating to prevent race conditions."
+  ],
+  "common_pitfalls": [
+    "Do not let agents call each other directly without going through the defined task flow — this breaks auditability.",
+    "Do not skip the rollback/error path in Execution Chain — every step needs a defined failure behavior.",
+    "Do not merge Trust Flow into Task Flow — trust boundaries must be explicit and separately reviewable.",
+    "Do not allow an agent with write access to also be the sole auditor of its own actions.",
+    "Do not leave delegation logic implicit (\"the system decides\") — always specify the exact rule or priority order.",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

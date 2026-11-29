@@ -1,0 +1,44 @@
+{
+  "name": "replica-brand",
+  "description": "Names and rebrands an app clone so it is the user's own: name candidates with the trademark, domain, store and handle checks to run, a new palette checked for contrast, a logo brief, a voice guide, and a sweep tool that finds anything of the original left in the codebase. Always runs before replica-launch.",
+  "triggers": [
+    "name my app",
+    "rebrand the clone",
+    "make it mine",
+    "pick a name and colours",
+    "logo brief",
+    "brand voice",
+    "check for leftovers"
+  ],
+  "order": 9,
+  "inputs": [
+    "replica/fixes.md",
+    "replica/design/tokens.json"
+  ],
+  "outputs": [
+    "replica/brand.md",
+    "replica/brand.json",
+    "replica/design/tokens.json (updated)"
+  ],
+  "tools": [
+    "sweep.py",
+    "contrast.py"
+  ],
+  "rules": [
+    "Nothing launches under the original's identity.",
+    "Name must not be confusingly similar to original in sound, look or meaning.",
+    "Palette must be from a different colour family than the original's.",
+    "Logo must not resemble the original's mark.",
+    "Sweep must be clean (exit 0) before launch. No exceptions."
+  ],
+  "steps": [
+    { "id": 1, "name": "the name", "detail": "Read angle from fixes.md. Generate 20 candidates across styles (descriptive, compound, invented, metaphor, verb). Cut to 5: not similar to original, short, spellable, says something about the angle." },
+    { "id": 2, "name": "the checks", "detail": "For each of 5: US trademark (USPTO), EU (EUIPO/TMview), Canada, WIPO, domain whois, App Store/Play search, handles (X/Instagram/TikTok/GitHub), web search. Mark to-run or result with date." },
+    { "id": 3, "name": "palette", "detail": "New palette into same token roles. Different hue family than original. Run contrast.py — zero AA failures. Add original's colours to brand.json for sweep." },
+    { "id": 4, "name": "logo brief", "detail": "One-line idea, mark type (wordmark/symbol+wordmark/monogram), works at 16px and 1024px, deliverables (SVG, app icon, favicon, social 1200x630), must not resemble original's mark." },
+    { "id": 5, "name": "voice", "detail": "Three words for how it sounds with what each doesn't mean. Five do/don't pairs. Rewrite 10 most-seen strings in that voice." },
+    { "id": 6, "name": "the sweep", "detail": "Replace placeholders. Run sweep.py --config brand.json. Searches file contents and names for original's name, domains, colours. Exit 1 = something left. Fix until clean. Check by eye: favicon, titles, email templates, OG image, app icon." }
+  ],
+  "next": "replica-launch",
+  "summary_template": "brand.md (name+checks, palette, logo brief, voice), brand.json, updated tokens, rewritten strings, clean sweep."
+}

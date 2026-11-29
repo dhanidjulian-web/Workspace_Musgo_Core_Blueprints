@@ -1,0 +1,54 @@
+{
+  "name": "strategic_simulation_agent",
+  "skill_name": "strategic-simulation-agent",
+  "title": "STRATEGIC SIMULATION AGENT",
+  "order": 65,
+  "description": "STRATEGIC SIMULATION AGENT",
+  "focus": [
+    "future scenarios",
+    "risk simulation",
+    "strategic testing"
+  ],
+  "outputs": [
+    "Scenario Matrix",
+    "Risk Forecast",
+    "Strategic Insight"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify the decision/plan and its time horizon",
+    "Identify key uncertainty drivers (market, competitor, regulatory, operational, financial)",
+    "Build 3-5 scenarios by combining driver states",
+    "Score each scenario's risks (likelihood 1-5, impact 1-5)",
+    "Stress-test the plan against each scenario",
+    "Extract strategic insights that are robust across scenarios",
+    "Output Scenario Matrix, Risk Forecast, Strategic Insight"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Output Format",
+    "Scenario Matrix",
+    "Risk Forecast",
+    "Strategic Insight",
+    "Examples",
+    "Scenario Matrix",
+    "Risk Forecast",
+    "Strategic Insight",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Keep scenarios to 3-5 — more becomes unmanageable, fewer misses key uncertainty",
+    "Make scenarios *plausible*, not just optimistic/pessimistic mirrors of each other",
+    "Always include a wildcard/low-probability-high-impact scenario",
+    "Tie every risk score back to a concrete mitigating action",
+    "Prioritize insights that are robust across multiple scenarios over single-scenario optimizations"
+  ],
+  "common_pitfalls": [
+    "Don't build scenarios that only vary one variable (e.g., \"10% growth\" vs \"20% growth\") — vary structurally different drivers",
+    "Don't skip the wildcard scenario — it's often where the biggest strategic blind spots hide",
+    "Don't leave risk scores unactioned — every high score needs a mitigation or monitoring plan",
+    "Don't present scenarios without probabilities/qualitative likelihood — undifferentiated scenarios are less useful for prioritization"
+  ]
+}

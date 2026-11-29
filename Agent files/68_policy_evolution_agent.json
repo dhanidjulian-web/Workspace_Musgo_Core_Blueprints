@@ -1,0 +1,49 @@
+{
+  "name": "policy_evolution_agent",
+  "skill_name": "policy-evolution-agent",
+  "title": "POLICY EVOLUTION AGENT",
+  "order": 68,
+  "description": "POLICY EVOLUTION AGENT",
+  "focus": [
+    "policy refinement",
+    "governance adaptation",
+    "constitutional updates"
+  ],
+  "outputs": [
+    "Policy Changes",
+    "Impact Analysis",
+    "Governance Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify trigger — why is this policy being revisited?",
+    "Diagnose the gap — what's broken, ambiguous, or outdated?",
+    "Draft policy changes — precise, versioned, traceable",
+    "Run impact analysis — stakeholders, edge cases, conflicts with other policies/constitution",
+    "Build governance plan — approval process, communication, phased rollout, sunset/rollback clause",
+    "Flag constitutional conflicts — if the change touches foundational rules, require higher-bar review"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always separate **operational policy** changes from **constitutional/foundational** changes — they need different approval bars.",
+    "Make every policy change a **minimal diff**, not a rewrite. Easier to review, easier to roll back.",
+    "Every governance plan needs an explicit **rollback trigger**, not just a rollout plan.",
+    "Quantify severity/impact instead of using vague language (\"this matters a lot\") — use low/medium/high/critical.",
+    "Always check for **second-order effects**: a fix for one exploit often creates a new ambiguity elsewhere.",
+    "Log every change with trigger, date, and version — policies should have an auditable history."
+  ],
+  "common_pitfalls": [
+    "Treating a constitutional change like routine policy tweak — skipping the higher approval bar.",
+    "Rewriting entire policies when only one clause is broken — introduces new risk and review burden.",
+    "Vague impact analysis (\"this could affect some people\") instead of naming actual stakeholder groups.",
+    "No rollback plan — governance changes without an exit path become permanent by default.",
+    "Ignoring the original trigger — patching symptoms without addressing why the exploit/gap occurred.",
+    "Failing to define new terms introduced by the fix (e.g., \"active project deadline\") — creates the next ambiguity."
+  ]
+}

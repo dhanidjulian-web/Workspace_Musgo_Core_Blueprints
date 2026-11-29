@@ -1,0 +1,45 @@
+{
+  "name": "replica-test",
+  "description": "Clicks through every flow of an app clone and tests it for bugs: a test plan generated from the recon flows with happy paths and edge cases, Playwright end-to-end tests where possible, a browser click-through where not, and bug reports in a fixed format with severity, steps and evidence.",
+  "triggers": [
+    "test my clone",
+    "find bugs",
+    "QA this",
+    "click through everything",
+    "write e2e tests",
+    "does it work"
+  ],
+  "order": 6,
+  "inputs": [
+    "replica/recon.md"
+  ],
+  "outputs": [
+    "replica/test-plan.md",
+    "replica/bugs.md",
+    "e2e/"
+  ],
+  "tools": [],
+  "templates": [
+    "test-plan.md",
+    "bug-report.md",
+    "e2e.example.spec.ts"
+  ],
+  "rules": [
+    "Test your clone, not the original. Never load test, fuzz, script or hammer the original's servers."
+  ],
+  "steps": [
+    { "id": 1, "name": "the plan", "detail": "For every flow F01, F02...: happy path, edge cases (empty input, long input, emoji, two tabs, double submit, back button, refresh, slow network, offline, expired session, second user data, time zones, mobile, keyboard, screen reader), negative cases. Number every case: F01-H1, F01-E3, F01-N2." },
+    { "id": 2, "name": "automate what you can", "detail": "Playwright, one spec per flow, against local dev server with seed data. Use roles/labels for selectors. Fail on console errors, 5xx, axe accessibility scan." },
+    { "id": 3, "name": "click through the rest", "detail": "Manual pass for emails, OAuth, payments, visual glitches. Drive with browser tool or give user checklist." },
+    { "id": 4, "name": "report bugs", "detail": "Every bug in bugs.md: ID, severity (S1-S4), exact steps, expected, actual, evidence. Only report what was reproduced." },
+    { "id": 5, "name": "fix loop", "detail": "Fix S1 and S2 first. Write failing test, fix, watch pass, keep test. Re-run suite after each batch." }
+  ],
+  "severity": {
+    "S1": "data loss, security hole, payments wrong, core flow blocked",
+    "S2": "a feature broken, no workaround",
+    "S3": "broken with workaround, or visibly wrong",
+    "S4": "cosmetic"
+  },
+  "next": "replica-diff",
+  "summary_template": "Cases run, passed, failed, bugs by severity, fixed so far. Ship nothing with open S1."
+}

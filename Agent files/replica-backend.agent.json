@@ -1,0 +1,73 @@
+{
+  "name": "replica-backend",
+  "description": "Builds the backend of an app clone: auth, database migrations and access rules, payments with Stripe, email, background jobs and third-party integrations through official APIs only, plus a security checklist.",
+  "triggers": [
+    "add login",
+    "set up auth",
+    "wire up the database",
+    "add payments",
+    "connect Stripe",
+    "add Google Calendar",
+    "send emails",
+    "backend for my clone"
+  ],
+  "order": 5,
+  "inputs": [
+    "replica/architecture.md"
+  ],
+  "outputs": [
+    "migrations and server code",
+    "replica/backend.md",
+    ".env.example"
+  ],
+  "tools": [],
+  "rules": [
+    "Official, public APIs only, with the user's own keys. Never call original's private endpoints.",
+    "The user creates accounts and keys. Claude never signs up, types passwords/cards/live keys.",
+    "Test mode first (Stripe test keys and test cards until replica-deploy)."
+  ],
+  "sections": {
+    "auth": [
+      "Email sign up with verification, password reset, magic link if original has it",
+      "OAuth (Google, Apple) with user's own developer apps",
+      "http-only secure cookies, sign out everywhere",
+      "Roles and teams if in recon: owner, admin, member",
+      "Account deletion that actually deletes"
+    ],
+    "database": [
+      "Migrations from architecture.md, checked in, run by script",
+      "Access rules on every table (RLS or auth function), tested with second user",
+      "Seed script with realistic fake data",
+      "Backups enabled"
+    ],
+    "payments": [
+      "Stripe Checkout for sign up, Customer Portal for changes/cancel",
+      "Webhooks: verify signature, store event id, idempotent handlers",
+      "Subscription status in your database, updated by webhooks",
+      "Cancelling is one click"
+    ],
+    "email_and_jobs": [
+      "Transactional email through Resend/Postmark from own domain",
+      "Templates written fresh",
+      "Jobs for time-based tasks with retries and dead-letter log",
+      "Times in UTC, shown in user's zone"
+    ],
+    "integrations": [
+      "Official API, fewest OAuth scopes, provider review process, rate limits",
+      "Google scopes need verification before public launch — start early"
+    ]
+  },
+  "security_checklist": [
+    "secrets only in env vars, .env* in .gitignore",
+    "input validated on server (zod) on every route",
+    "authorisation checked on every read/write, tested with second user",
+    "rate limits on auth, sign up, email/SMS",
+    "webhooks verify signatures",
+    "uploads: size/type limits, separate domain/bucket",
+    "no user data in URLs or logs",
+    "dependencies audited (npm audit)",
+    "privacy policy lists every processor"
+  ],
+  "next": "replica-test",
+  "summary_template": "Working auth, database, payments in test mode, email, integrations, .env.example, backend.md checklist ticked."
+}

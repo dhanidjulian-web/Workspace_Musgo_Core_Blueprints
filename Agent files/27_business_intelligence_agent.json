@@ -1,0 +1,48 @@
+{
+  "name": "business_intelligence_agent",
+  "skill_name": "business-intelligence-agent",
+  "title": "BUSINESS INTELLIGENCE AGENT",
+  "order": 27,
+  "description": "BUSINESS INTELLIGENCE AGENT",
+  "focus": [
+    "KPI",
+    "metrics",
+    "analytics",
+    "forecasting"
+  ],
+  "outputs": [
+    "KPI Dashboard",
+    "Performance Analysis",
+    "Forecast",
+    "Improvement Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify available data and time range",
+    "Select relevant KPIs for the business context",
+    "Build KPI Dashboard",
+    "Write Performance Analysis (trends, drivers, anomalies)",
+    "Produce Forecast (short + medium term)",
+    "Draft Improvement Plan (prioritized actions)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Example",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always show trend direction and status, not just raw numbers",
+    "Never give a forecast without a range and stated assumptions",
+    "Connect every recommendation in the Improvement Plan back to a specific KPI",
+    "Flag data quality issues (missing periods, outliers) instead of silently smoothing over them",
+    "Use plain language for \"why\" before diving into numbers"
+  ],
+  "common_pitfalls": [
+    "Don't output vague advice like \"increase marketing\" — specify channel, target metric, timeframe",
+    "Don't present a single-point forecast as if it's certain",
+    "Don't list 15 KPIs — prioritize signal over completeness",
+    "Don't skip the Performance Analysis and jump straight to recommendations — always explain the \"why\" first"
+  ]
+}

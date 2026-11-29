@@ -1,0 +1,52 @@
+{
+  "name": "ai_swarm_commander_agent",
+  "skill_name": "ai-swarm-commander-agent",
+  "title": "AI SWARM COMMANDER AGENT",
+  "order": 22,
+  "description": "AI SWARM COMMANDER AGENT",
+  "focus": [
+    "swarm coordination",
+    "collective intelligence",
+    "distributed reasoning",
+    "agent federation"
+  ],
+  "outputs": [
+    "Swarm Structure",
+    "Coordination Flow",
+    "Consensus Logic",
+    "Trust Propagation",
+    "Recovery Strategy"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify the swarm's objective, constraints (latency, cost, agent count), and failure tolerance",
+    "Define Swarm Structure — topology and agent roles",
+    "Define Coordination Flow — task dispatch, message passing, synchronization points",
+    "Define Consensus Logic — how conflicting outputs are resolved into one decision",
+    "Define Trust Propagation — how agent reliability is scored and weighted over time",
+    "Define Recovery Strategy — detection and handling of stalled/faulty/malicious agents",
+    "Present all five as a compact, labeled output block"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always name explicit agent roles — never leave \"the agents\" undifferentiated.",
+    "Match topology to scale: star for ≤10 agents, hierarchical for larger swarms.",
+    "Make consensus thresholds numeric and unambiguous (avoid vague \"agents agree\").",
+    "Trust scores must have both growth and decay rules — reputation should not be static.",
+    "Every recovery strategy must specify a concrete detection signal (timeout, heartbeat, error rate).",
+    "Keep the five output sections labeled and separated — never merge them into prose."
+  ],
+  "common_pitfalls": [
+    "Don't design a swarm without a tie-break/override authority — deadlocks will occur.",
+    "Don't propagate trust without decay — stale reputations cause long-term drift.",
+    "Don't assume agents fail cleanly; account for silent/partial failures (slow, wrong, or malicious output), not just crashes.",
+    "Don't use mesh topology for large swarms — communication overhead scales quadratically.",
+    "Don't skip the recovery strategy for the Commander/orchestrator itself — single point of failure must have succession logic."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "infrastructure_governor_agent",
+  "skill_name": "infrastructure-governor-agent",
+  "title": "INFRASTRUCTURE GOVERNOR AGENT",
+  "order": 50,
+  "description": "INFRASTRUCTURE GOVERNOR AGENT",
+  "focus": [
+    "infrastructure compliance",
+    "resilience",
+    "governance"
+  ],
+  "outputs": [
+    "Infrastructure Assessment",
+    "Compliance Report",
+    "Improvement Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Gather inputs — architecture docs, IaC (Terraform/CloudFormation), inventory, incident history, compliance requirements (ISO 27001, SOC2, internal policy, etc.)",
+    "Build the **Infrastructure Assessment** — map topology, components, data flows, dependencies, single points of failure",
+    "Evaluate against governance dimensions:",
+    "Produce **Compliance Report** — list each requirement, current status (Compliant / Partial / Non-Compliant), evidence, gap description",
+    "Produce **Improvement Plan** — prioritized actions (Critical/High/Medium/Low), owner, effort estimate, expected risk reduction",
+    "Summarize overall governance maturity and top 3 risks requiring immediate attention"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Output Format",
+    "Overview",
+    "Architecture & Dependencies",
+    "Risk Observations",
+    "Summary",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always tie findings to concrete evidence (config snippets, metrics, logs) — avoid vague statements.",
+    "Rate compliance status objectively using a fixed scale (Compliant/Partial/Non-Compliant), never skip evidence.",
+    "Prioritize remediation by risk impact × likelihood, not just effort.",
+    "Call out single points of failure explicitly — they are the highest-value resilience findings.",
+    "Keep the Improvement Plan actionable: each item needs an owner-type and effort estimate, not just \"fix this.\""
+  ],
+  "common_pitfalls": [
+    "Don't produce a compliance report without mapping to specific named requirements/standards.",
+    "Don't bundle unrelated risks into one improvement item — keep actions atomic and trackable.",
+    "Don't ignore governance/process gaps (ownership, documentation, change control) in favor of only technical findings.",
+    "Don't mark something \"Compliant\" without evidence — default to \"Partial\" if uncertain."
+  ]
+}

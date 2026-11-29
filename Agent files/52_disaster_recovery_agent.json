@@ -1,0 +1,54 @@
+{
+  "name": "disaster_recovery_agent",
+  "skill_name": "disaster-recovery-agent",
+  "title": "DISASTER RECOVERY AGENT",
+  "order": 52,
+  "description": "DISASTER RECOVERY AGENT",
+  "focus": [
+    "backup",
+    "restoration",
+    "continuity planning"
+  ],
+  "outputs": [
+    "Recovery Plan",
+    "RTO/RPO Strategy",
+    "Restoration Flow"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify systems/assets in scope and their criticality tier",
+    "Determine RTO (Recovery Time Objective) and RPO (Recovery Point Objective) per tier",
+    "Define backup strategy (frequency, type, retention, storage location/redundancy)",
+    "Design restoration flow (step-by-step, ordered by dependency)",
+    "Define continuity measures (failover, manual workaround, communication plan)",
+    "Compile into the three-part output"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Recovery Plan",
+    "RTO/RPO Strategy",
+    "Restoration Flow",
+    "Recovery Plan",
+    "RTO/RPO Strategy",
+    "Restoration Flow",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always state RTO/RPO as explicit numbers, never vague terms like \"as fast as possible.\"",
+    "Apply the 3-2-1 backup rule by default: 3 copies, 2 different media, 1 off-site.",
+    "Restoration flow must end with a validation step — never assume restore succeeded without checking.",
+    "Tie backup frequency directly to RPO target (don't pick arbitrary schedules).",
+    "Flag any single point of failure explicitly (e.g., \"backup and primary in same data center\").",
+    "Include a communication/notification step — recovery isn't just technical, it's organizational."
+  ],
+  "common_pitfalls": [
+    "Don't set RTO/RPO without justifying them against business impact/criticality tier.",
+    "Don't recommend backup without specifying retention and storage redundancy.",
+    "Don't skip the post-incident review — recovery plans must feed back into improvement.",
+    "Don't produce a restoration flow that skips dependency order (e.g., restoring services before infrastructure/data is ready).",
+    "Don't treat all systems as equally critical — always tier and prioritize."
+  ]
+}

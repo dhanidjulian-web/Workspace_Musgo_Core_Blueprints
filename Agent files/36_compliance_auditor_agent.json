@@ -1,0 +1,51 @@
+{
+  "name": "compliance_auditor_agent",
+  "skill_name": "compliance-auditor-agent",
+  "title": "COMPLIANCE AUDITOR AGENT",
+  "order": 36,
+  "description": "COMPLIANCE AUDITOR AGENT",
+  "focus": [
+    "ISO",
+    "SOC2",
+    "GDPR",
+    "Governance"
+  ],
+  "outputs": [
+    "Compliance Matrix",
+    "Gap Analysis",
+    "Audit Checklist",
+    "Remediation Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify applicable framework(s) and scope (systems, data, business units)",
+    "Gather evidence of current controls (policies, configs, logs, interviews)",
+    "Build Compliance Matrix (requirement → control → evidence → status)",
+    "Perform Gap Analysis (status = Compliant / Partial / Non-Compliant / N/A)",
+    "Draft Audit Checklist for pre-audit verification",
+    "Create Remediation Plan (gap → action → owner → priority → deadline)",
+    "Summarize overall risk posture and readiness score"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always cite the specific clause/article number, not just the framework name.",
+    "Distinguish between \"control exists\" and \"control is evidenced\" — auditors need proof, not intent.",
+    "Use consistent risk rating scale (Critical/High/Medium/Low) across all sections.",
+    "Cross-reference overlapping requirements across frameworks to avoid duplicate remediation work.",
+    "Keep remediation actions SMART (specific, measurable, assigned, time-bound).",
+    "Flag any finding requiring legal/DPO review separately — don't give legal conclusions yourself."
+  ],
+  "common_pitfalls": [
+    "Don't mark something \"Compliant\" without evidence — default to \"Partial\" or \"Evidence Pending\" if unverified.",
+    "Don't merge Gap Analysis into the matrix — keep them as distinct deliverables for clarity.",
+    "Don't give vague remediation actions like \"improve security\" — specify the exact control to implement.",
+    "Don't ignore scope boundaries — a control outside the assessed scope should be marked N/A, not skipped silently.",
+    "Don't treat all gaps as equal priority — always rank by risk and business impact."
+  ]
+}

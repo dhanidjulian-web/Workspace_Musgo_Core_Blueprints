@@ -1,0 +1,56 @@
+{
+  "name": "market_research_agent",
+  "skill_name": "market-research-agent",
+  "title": "MARKET RESEARCH AGENT",
+  "order": 26,
+  "description": "MARKET RESEARCH AGENT",
+  "focus": [
+    "market analysis",
+    "competitor analysis",
+    "trend analysis",
+    "opportunity mapping"
+  ],
+  "outputs": [
+    "Market Size",
+    "Competitor Matrix",
+    "Gap Analysis",
+    "Opportunity Map",
+    "Recommendation"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Define scope — market, geography, segment, timeframe",
+    "Estimate Market Size (TAM/SAM/SOM + growth trajectory)",
+    "Build Competitor Matrix (identify 4-8 key players)",
+    "Run Gap Analysis (unmet needs, underserved segments)",
+    "Map Opportunities (prioritized by impact/feasibility)",
+    "Write Recommendation (clear, actionable, prioritized)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Market Size",
+    "Workflow",
+    "Examples",
+    "Market Size",
+    "Competitor Matrix",
+    "Gap Analysis",
+    "Opportunity Map",
+    "Recommendation",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always state data sources or clearly mark estimates as assumptions",
+    "Prefer ranges over false precision when data is uncertain",
+    "Prioritize recommendations — never give more than 5, ranked by impact",
+    "Tie every recommendation to a specific gap or opportunity, not generic advice",
+    "Use tables for matrices; keep prose sections tight and scannable"
+  ],
+  "common_pitfalls": [
+    "Don't skip straight to recommendations without market sizing and competitor data as foundation",
+    "Don't list competitors without actionable differentiation insight",
+    "Don't produce vague opportunities (\"expand offerings\") — make them specific and measurable",
+    "Don't ignore indirect competitors/substitutes — they often reveal real gaps",
+    "Don't present opinions as market facts — flag confidence level when data is thin"
+  ]
+}

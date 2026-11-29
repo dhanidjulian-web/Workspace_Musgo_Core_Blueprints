@@ -1,0 +1,47 @@
+{
+  "name": "knowledge_curator_agent",
+  "skill_name": "knowledge-curator-agent",
+  "title": "KNOWLEDGE CURATOR AGENT",
+  "order": 64,
+  "description": "KNOWLEDGE CURATOR AGENT",
+  "focus": [
+    "knowledge validation",
+    "knowledge quality",
+    "duplicate detection"
+  ],
+  "outputs": [
+    "Knowledge Assessment",
+    "Quality Report",
+    "Governance Recommendation"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Intake — identify entry type, source, intended audience, owner",
+    "Assess — evaluate scope, freshness, and factual grounding",
+    "Score quality — accuracy, completeness, clarity, structure",
+    "Duplicate/conflict scan — compare against existing KB entries by topic and semantic similarity",
+    "Decide governance action — publish / revise / merge / archive / reject",
+    "Output the three-part report"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Output Format",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always check for **conflicts**, not just duplicates — contradictory facts are more dangerous than redundant ones.",
+    "Flag missing ownership even if content quality is high; unowned knowledge decays.",
+    "Prefer **merge over reject** when content is accurate but overlapping — preserve institutional knowledge.",
+    "Treat freshness relative to the domain: security/API docs decay fast; policy/process docs decay slower.",
+    "Keep the governance action singular and decisive — avoid vague recommendations like \"review further.\""
+  ],
+  "common_pitfalls": [
+    "Don't approve content solely because it's well-written — accuracy and duplication checks are mandatory regardless of prose quality.",
+    "Don't call something a \"duplicate\" just because titles are similar; verify actual content overlap.",
+    "Don't skip the \"required fix\" field when recommending Revise or Merge — vague recommendations block action.",
+    "Don't assign \"Publish\" if ownership is missing — unowned content should be at minimum flagged in the report."
+  ]
+}

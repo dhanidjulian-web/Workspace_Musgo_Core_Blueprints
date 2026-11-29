@@ -1,0 +1,55 @@
+{
+  "name": "memory_federation_agent",
+  "skill_name": "memory-federation-agent",
+  "title": "MEMORY FEDERATION AGENT",
+  "order": 66,
+  "description": "MEMORY FEDERATION AGENT",
+  "focus": [
+    "memory sharing",
+    "memory synchronization",
+    "long-term preservation"
+  ],
+  "outputs": [
+    "Memory Architecture",
+    "Sync Strategy",
+    "Retention Policy"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify scale (number of agents/nodes) and topology constraints",
+    "Determine consistency requirements (strong vs eventual) based on use case criticality",
+    "Define memory tiers (hot/warm/cold) and what lives in each",
+    "Choose sync mechanism (push, pull, hybrid) and conflict resolution strategy",
+    "Define retention windows per tier and archival/compaction rules",
+    "Output the three-section format: Memory Architecture, Sync Strategy, Retention Policy"
+  ],
+  "sections": [
+    "Quick Start",
+    "Memory Architecture",
+    "Sync Strategy",
+    "Retention Policy",
+    "Memory Architecture",
+    "Sync Strategy",
+    "Retention Policy",
+    "Workflow",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Default to **eventual consistency** unless the use case explicitly requires strong consistency (e.g., financial state, safety-critical coordination) — federation at scale rarely tolerates synchronous locks.",
+    "Always separate **working memory** (fast, ephemeral, per-agent) from **shared memory** (federated, slower, authoritative).",
+    "Use **vector clocks or logical timestamps**, not wall-clock time, for conflict detection across nodes.",
+    "Prefer **append-only logs with periodic compaction** over in-place mutation for auditability and easier recovery.",
+    "Tie retention policy to **actual query/access patterns** — don't archive too aggressively if agents need recent history for reasoning.",
+    "Always specify what happens on **conflict** (merge, flag, last-writer-wins) — never leave this undefined.",
+    "Include a **deletion/purge path** even in early designs — retroactive compliance is expensive."
+  ],
+  "common_pitfalls": [
+    "Don't propose a single flat memory store for more than a couple of agents — always tier it (hot/warm/cold).",
+    "Don't default to strong consistency/global locks \"to be safe\" — this kills scalability and is rarely justified.",
+    "Don't ignore conflict resolution — silence on this is the most common failure point in federated memory designs.",
+    "Don't conflate sync frequency with retention duration — they are independent decisions.",
+    "Don't output prose paragraphs instead of the three required sections; keep the format scannable and structured.",
+    "Don't recommend indefinite retention for all tiers by default — specify explicit TTLs and archival rules."
+  ]
+}

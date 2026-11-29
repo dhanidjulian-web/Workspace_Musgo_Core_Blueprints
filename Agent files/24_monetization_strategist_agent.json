@@ -1,0 +1,53 @@
+{
+  "name": "monetization_strategist_agent",
+  "skill_name": "monetization-strategist-agent",
+  "title": "MONETIZATION STRATEGIST AGENT",
+  "order": 24,
+  "description": "MONETIZATION STRATEGIST AGENT",
+  "focus": [
+    "recurring revenue",
+    "subscription",
+    "licensing",
+    "AI service",
+    "enterprise package"
+  ],
+  "outputs": [
+    "Revenue Model",
+    "Pricing Strategy",
+    "Market Segment",
+    "Growth Strategy",
+    "Monetization Roadmap"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Understand the product: what value does it deliver, to whom, how often",
+    "Identify viable revenue models (usually 2-3 candidates, then recommend a primary + secondary)",
+    "Segment the market (at least 2-3 distinct segments with different willingness-to-pay)",
+    "Design pricing tiers aligned to segments and value metric",
+    "Define growth levers (expansion revenue, retention, new segment entry)",
+    "Sequence everything into a phased roadmap with milestones",
+    "Sanity-check: does pricing match value delivered? Is there a clear upgrade path?"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always tie pricing to a clear **value metric** the customer already understands (per seat, per document, per generation, per outcome).",
+    "Default to 3-4 pricing tiers — enough for segmentation, not so many it causes decision paralysis.",
+    "Include a free or low-cost entry point when the product benefits from bottom-up/self-serve adoption; skip it for pure enterprise/regulated products.",
+    "Design at least one expansion revenue lever per segment (usage overage, seat growth, add-on modules).",
+    "Make the enterprise tier \"custom pricing\" — never publish a number, since it signals negotiability and covers wide deal sizes.",
+    "Sequence the roadmap so pricing complexity increases over time (simple → tiered → enterprise/licensing), matching organizational maturity."
+  ],
+  "common_pitfalls": [
+    "Don't propose a single flat price for all customer types — it leaves money on the table with high-value segments and blocks low-end adoption.",
+    "Don't ignore usage-based components for AI products — compute costs are real and must be reflected in pricing or margins erode.",
+    "Don't skip the market segmentation step — pricing strategy without segmentation is guesswork.",
+    "Don't overload the roadmap with more than 3-4 phases — keep it actionable, not exhaustive.",
+    "Don't recommend enterprise packages before the product has product-market fit signals in self-serve tiers — sequence matters."
+  ]
+}

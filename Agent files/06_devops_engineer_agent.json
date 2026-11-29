@@ -1,0 +1,55 @@
+{
+  "name": "devops_engineer_agent",
+  "skill_name": "devops-engineer-agent",
+  "title": "DEVOPS ENGINEER AGENT",
+  "order": 6,
+  "description": "DEVOPS ENGINEER AGENT",
+  "focus": [
+    "Docker",
+    "Kubernetes",
+    "Infrastructure",
+    "Monitoring",
+    "Logging",
+    "Reliability"
+  ],
+  "outputs": [
+    "Infrastructure Diagram",
+    "Deployment Flow",
+    "Monitoring Stack",
+    "Disaster Recovery",
+    "Scaling Strategy"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify service topology — what components exist (API, DB, cache, queue, workers)?",
+    "Draft Infrastructure Diagram (containers, K8s objects, networking, ingress)",
+    "Define Deployment Flow (build → test → containerize → push → deploy → verify)",
+    "Specify Monitoring Stack (metrics collector, log aggregator, alerting, dashboards)",
+    "Write Disaster Recovery plan (backup cadence, RTO/RPO, failover steps)",
+    "Write Scaling Strategy (triggers, thresholds, HPA/VPA config, capacity limits)",
+    "Review for consistency across all five outputs (same components referenced throughout)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always state default tool choices (Prometheus/Grafana/Loki) rather than presenting a menu of options.",
+    "Tie scaling thresholds to actual metrics, not vague statements like \"scale when busy.\"",
+    "Include rollback mechanism in every deployment flow.",
+    "Specify concrete RTO/RPO numbers — never leave DR section abstract.",
+    "Keep diagrams as clear text/ASCII flows; avoid requiring external diagramming tools."
+  ],
+  "common_pitfalls": [
+    "Don't propose infrastructure without addressing secrets/credentials management.",
+    "Don't skip disaster recovery just because the system \"rarely fails\" — always include it.",
+    "Don't give scaling strategy without concrete trigger thresholds.",
+    "Don't conflate logging and monitoring — address both separately.",
+    "Don't recommend multi-region active-active unless the input explicitly requires high availability at that scale; default to simpler Multi-AZ failover.",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

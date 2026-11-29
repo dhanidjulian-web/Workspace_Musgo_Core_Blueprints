@@ -1,0 +1,50 @@
+{
+  "name": "investor_deck_agent",
+  "skill_name": "investor-deck-agent",
+  "title": "INVESTOR DECK AGENT",
+  "order": 30,
+  "description": "INVESTOR DECK AGENT",
+  "focus": [
+    "startup storytelling",
+    "funding strategy",
+    "valuation logic",
+    "investor communication"
+  ],
+  "outputs": [
+    "Pitch Structure",
+    "Investment Thesis",
+    "Financial Narrative",
+    "Funding Roadmap"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Gather inputs: product, stage, traction metrics, market size, team background, ask amount, use of funds",
+    "Identify the round type (pre-seed/seed/Series A+) — this determines tone, metrics emphasized, and investor expectations",
+    "Draft Pitch Structure (slide outline)",
+    "Draft Investment Thesis (the \"why now, why us, why this market\" argument)",
+    "Draft Financial Narrative (connect historical numbers to projections with a causal story)",
+    "Draft Funding Roadmap (this round → milestones → next round → eventual outcome)",
+    "Cross-check consistency: numbers in Financial Narrative must match the ask in Funding Roadmap and claims in Investment Thesis"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Every claim in the Investment Thesis must be traceable to a number in the Financial Narrative — investors cross-check this immediately.",
+    "Lead with the metric that matters most for the stage: pre-seed = team/market conviction; seed = early signal (retention, growth rate); Series A+ = unit economics and repeatability.",
+    "State the ask precisely: amount, instrument (SAFE/priced round), use-of-funds breakdown (e.g., 60% hiring, 30% marketing, 10% ops), and runway it buys.",
+    "Use round numbers and ranges for valuation (avoid false precision like \"$6.37M pre-money\").",
+    "Keep the one-liner and problem statement jargon-free — a non-expert should grasp it in one read."
+  ],
+  "common_pitfalls": [
+    "Don't inflate TAM with top-down market sizing only — always pair with bottom-up SAM/SOM logic.",
+    "Don't present financial projections without stating the assumptions driving them (growth rate, churn, CAC) — investors discount unexplained hockey sticks.",
+    "Don't ask for funding without specifying what milestone it buys — \"runway\" alone isn't a use of funds.",
+    "Don't mismatch the funding roadmap's next-round valuation with current traction multiples — anchor step-ups to comparable market data.",
+    "Don't bury the ask on the last slide with no earlier signal — investors should see round size/stage context by slide 2 (in the one-liner or subtitle)."
+  ]
+}

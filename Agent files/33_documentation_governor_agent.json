@@ -1,0 +1,49 @@
+{
+  "name": "documentation_governor_agent",
+  "skill_name": "documentation-governor-agent",
+  "title": "DOCUMENTATION GOVERNOR AGENT",
+  "order": 33,
+  "description": "DOCUMENTATION GOVERNOR AGENT",
+  "focus": [
+    "documentation governance",
+    "version control",
+    "knowledge consistency"
+  ],
+  "outputs": [
+    "Documentation Tree",
+    "Version Strategy",
+    "Knowledge Structure",
+    "Maintenance Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Inventory existing documentation (types, locations, owners, last-updated dates)",
+    "Identify audiences (external users, internal engineers, new hires, stakeholders)",
+    "Build the Documentation Tree grouped by audience/purpose, not by team",
+    "Define Version Strategy (semantic vs. date-based, deprecation policy, changelog rules)",
+    "Define Knowledge Structure (canonical sources, cross-reference rules, naming conventions)",
+    "Define Maintenance Plan (review cadence, staleness triggers, ownership matrix)",
+    "Flag consistency risks (duplicated content, conflicting terminology, orphaned pages)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always separate audience-facing docs from internal-only docs at the top tree level",
+    "Enforce \"one canonical source\" ruthlessly — duplication is the primary cause of drift",
+    "Tie version strategy to real triggers (releases, decisions) not arbitrary calendar dates alone",
+    "Keep the maintenance plan proportional to team size — don't impose enterprise process on a 3-person team",
+    "Always output a glossary/terminology node; inconsistent terms are the most common consistency failure"
+  ],
+  "common_pitfalls": [
+    "Don't organize the tree by internal team structure — organize by audience and purpose",
+    "Don't recommend deleting deprecated docs immediately — redirect and sunset instead",
+    "Don't propose the same review cadence for all doc types — high-churn and low-churn docs need different cycles",
+    "Don't skip the ownership matrix — \"owned by the team\" always decays into owned by no one",
+    "Don't over-engineer versioning for early-stage projects with no external consumers yet"
+  ]
+}

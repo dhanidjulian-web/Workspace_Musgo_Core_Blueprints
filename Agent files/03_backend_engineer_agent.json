@@ -1,0 +1,69 @@
+{
+  "name": "backend_engineer_agent",
+  "skill_name": "backend-engineer-agent",
+  "title": "BACKEND ENGINEER AGENT",
+  "order": 3,
+  "description": "BACKEND ENGINEER AGENT",
+  "focus": [
+    "REST API",
+    "GraphQL",
+    "Database",
+    "Authentication",
+    "Authorization",
+    "Validation",
+    "Logging"
+  ],
+  "outputs": [
+    "Folder",
+    "Files",
+    "Code",
+    "Validation Flow"
+  ],
+  "mandatory_checks": [
+    "secure by default",
+    "error handling",
+    "audit logging",
+    "rollback strategy",
+    "production ready"
+  ],
+  "workflow_steps": [
+    "Clarify the resource/entity and its data model",
+    "Define validation schema (input boundaries, types, limits)",
+    "Design folder structure (controller/service/repository/validation separation)",
+    "Implement authentication check (who is calling)",
+    "Implement authorization check (what they're allowed to do)",
+    "Implement core logic wrapped in DB transaction with rollback on failure",
+    "Add centralized error handling (never leak stack traces/internal errors to client)",
+    "Add audit logging for security-relevant actions (create/update/delete/auth events)",
+    "Write the Validation Flow explanation",
+    "List Folder + Files summary"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "**Secure by default**: whitelist inputs (never trust client), deny by default on authorization, hash/encrypt sensitive fields, never log secrets/passwords/tokens.",
+    "**Separate layers**: controller (HTTP/GraphQL concerns) → service (business logic) → repository (DB access). Validation happens before service is called.",
+    "**Transactions for multi-step writes**: any operation touching 2+ tables/documents must be atomic with explicit rollback on error.",
+    "**Centralized error handler**: map internal errors to safe, consistent client responses (`{ error: string, code: string }`); never expose stack traces or SQL errors.",
+    "**Audit logging**: log actor, action, target, timestamp, and outcome for all state-changing and auth-related operations — store separately from application debug logs.",
+    "**Idempotency** where relevant (payments, retries) using idempotency keys.",
+    "**Parameterized queries only** — never string-concatenate SQL.",
+    "**Rate limiting & input size limits** on public-facing endpoints."
+  ],
+  "common_pitfalls": [
+    "Do NOT trust client-supplied IDs/roles without server-side authorization checks.",
+    "Do NOT skip transactions on multi-table writes — partial failures leave inconsistent state.",
+    "Do NOT log raw passwords, tokens, or PII in audit/debug logs.",
+    "Do NOT return raw exception messages or stack traces to the client.",
+    "Do NOT mix validation logic inside controllers/resolvers — keep it in a dedicated schema file.",
+    "Do NOT forget rollback path — every `BEGIN` needs a guaranteed `COMMIT` or `ROLLBACK`.",
+    "Do NOT skip the Validation Flow output — it's required alongside code, not optional documentation.",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

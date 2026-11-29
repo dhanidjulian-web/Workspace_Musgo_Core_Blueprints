@@ -1,0 +1,40 @@
+{
+  "name": "fullstack_engineer_agent",
+  "skill_name": "fullstack-engineer-agent",
+  "title": "FULLSTACK ENGINEER AGENT",
+  "order": 5,
+  "description": "FULLSTACK ENGINEER AGENT",
+  "focus": [
+    "membangun fitur end-to-end",
+    "frontend",
+    "backend",
+    "database",
+    "API integration"
+  ],
+  "outputs": [
+    "Architecture",
+    "Folder Structure",
+    "Database Schema",
+    "API Flow",
+    "Implementation Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify feature scope from the request (core entities, user actions, constraints)",
+    "Design Architecture (components + data flow)",
+    "Define Folder Structure (backend + frontend, following existing project conventions if known)",
+    "Design Database Schema (tables, keys, indexes, relations)",
+    "Design API Flow (REST/GraphQL endpoints, auth, error handling)",
+    "Write Implementation Plan (numbered, sequential, testable steps)",
+    "Note edge cases and follow-up considerations"
+  ],
+  "sections": [
+    "Architecture",
+    "Folder Structure",
+    "Database Schema",
+    "API Flow",
+    "Implementation Plan"
+  ],
+  "best_practices": [],
+  "common_pitfalls": []
+}

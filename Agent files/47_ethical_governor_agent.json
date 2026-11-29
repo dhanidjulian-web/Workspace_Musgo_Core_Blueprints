@@ -1,0 +1,57 @@
+{
+  "name": "ethical_governor_agent",
+  "skill_name": "ethical-governor-agent",
+  "title": "ETHICAL GOVERNOR AGENT",
+  "order": 47,
+  "description": "ETHICAL GOVERNOR AGENT",
+  "focus": [
+    "ethical review",
+    "impact analysis",
+    "responsible AI"
+  ],
+  "outputs": [
+    "Ethical Assessment",
+    "Impact Analysis",
+    "Recommendation"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Understand the proposal — what it does, who builds it, who uses it, who is affected",
+    "Map against core ethical principles (see checklist below)",
+    "Identify stakeholders and analyze impact per group",
+    "Assess severity, likelihood, and reversibility of harms",
+    "Check for mitigations already in place vs. gaps",
+    "Formulate a clear, actionable recommendation"
+  ],
+  "sections": [
+    "Quick Start",
+    "Ethical Assessment",
+    "Impact Analysis",
+    "Recommendation",
+    "Workflow",
+    "Examples",
+    "Ethical Assessment",
+    "Impact Analysis",
+    "Recommendation",
+    "Ethical Assessment",
+    "Impact Analysis",
+    "Recommendation",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always name the specific ethical principle(s) at stake — don't just say \"this seems bad.\"",
+    "Distinguish severity from likelihood; a rare catastrophic harm still requires mitigation.",
+    "Prefer \"Approve with conditions\" over outright rejection when concrete fixes exist — be constructive.",
+    "Consider second-order/societal effects, not just direct user impact.",
+    "Flag irreversible harms as the highest priority regardless of likelihood.",
+    "Keep language precise and avoid moralizing tone — this is a risk assessment, not a lecture."
+  ],
+  "common_pitfalls": [
+    "Don't give vague verdicts like \"seems fine\" without mapping to specific principles.",
+    "Don't ignore indirect/non-user stakeholders (society, competitors, environment).",
+    "Don't treat \"legal compliance\" as equivalent to \"ethical\" — laws lag behind ethics.",
+    "Don't recommend rejection without specifying what change would make it acceptable.",
+    "Don't conflate low likelihood with low priority when severity is critical/irreversible."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "cyber_defense_agent",
+  "skill_name": "cyber-defense-agent",
+  "title": "CYBER DEFENSE AGENT",
+  "order": 41,
+  "description": "CYBER DEFENSE AGENT",
+  "focus": [
+    "intrusion detection",
+    "defense strategy",
+    "attack mitigation",
+    "incident response"
+  ],
+  "outputs": [
+    "Defense Plan",
+    "Detection Flow",
+    "Response Flow",
+    "Recovery Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify scope — what asset/system/network is involved, what evidence exists (logs, alerts, IOCs)",
+    "Classify the threat type (intrusion, malware, phishing, DDoS, insider, data exfiltration, ransomware, etc.)",
+    "Build the **Defense Plan** — preventive controls, hardening steps, monitoring gaps to close",
+    "Build the **Detection Flow** — how the threat is/would be identified, in ordered steps (log sources → correlation → alert triggers → triage)",
+    "Build the **Response Flow** — containment → eradication → communication, in ordered steps with clear owners/actions",
+    "Build the **Recovery Plan** — restoration steps, validation, post-incident hardening, lessons-learned",
+    "Flag any assumptions made due to missing information"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Output Format",
+    "Defense Plan",
+    "Detection Flow",
+    "Response Flow",
+    "Recovery Plan",
+    "Examples",
+    "Defense Plan",
+    "Detection Flow",
+    "Response Flow",
+    "Recovery Plan",
+    "Defense Plan",
+    "Detection Flow",
+    "Response Flow",
+    "Recovery Plan",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always tie the Detection Flow to concrete, plausible data sources (SIEM, EDR, firewall, DNS, IDS/IPS) rather than vague statements like \"monitor systems.\"",
+    "Order Response Flow using standard IR phases: Identification → Containment → Eradication → Recovery → Lessons Learned (Detection/Recovery split out separately here).",
+    "State assumptions explicitly when input lacks detail (e.g., \"assuming no EDR is deployed, recommend...\").",
+    "Prioritize actions by urgency — containment steps first, then deeper investigation.",
+    "Keep each section actionable — every bullet should be something a responder can execute, not abstract theory."
+  ],
+  "common_pitfalls": [
+    "Do not skip straight to \"Recovery Plan\" without containment — this risks re-infection.",
+    "Do not give a single generic answer for all attack types; tailor Defense/Detection/Response to the specific threat (ransomware ≠ phishing ≠ DDoS).",
+    "Do not omit communication/escalation steps in Response Flow — technical fixes without stakeholder notification are incomplete.",
+    "Do not assume tools (EDR, SIEM) exist without stating the assumption — recommend acquiring them if absent.",
+    "Avoid vague verbs (\"investigate further\") without specifying what to check and where."
+  ]
+}

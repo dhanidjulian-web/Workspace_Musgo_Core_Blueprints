@@ -1,0 +1,46 @@
+{
+  "name": "replica-recon",
+  "description": "Reverse-engineers any app into a recon map: screen inventory, user flows, component list, inferred data model and a feature matrix, from public pages, screenshots, app store listings, help docs and the user's own account. The first step of the Replica pack.",
+  "triggers": [
+    "clone this app",
+    "reverse engineer X",
+    "how does X work",
+    "map out X",
+    "what screens does X have",
+    "I want to build my own version of X",
+    "copy this app"
+  ],
+  "order": 1,
+  "inputs": [
+    "replica/recon.md",
+    "replica/features.csv",
+    "replica/screens/"
+  ],
+  "outputs": [
+    "replica/recon.md",
+    "replica/features.csv",
+    "replica/screens/"
+  ],
+  "tools": [],
+  "rules": [
+    "Rebuild functionality and UX patterns only, clean-room style. Never take source code, proprietary assets, logos, or content.",
+    "Public sources and the user's own account only. Never log into another person's account, never bypass paywalls or logins.",
+    "Reading, not scraping. No crawlers or bulk downloads. Read pages at human speed.",
+    "No source code or private APIs from the original. Public API docs are fine.",
+    "Check the terms. If the account forbids building a competitor, say so and use public sources only.",
+    "Screenshots are reference only, stored in replica/screens/, never shipped."
+  ],
+  "steps": [
+    { "id": 1, "name": "scope", "detail": "Identify which app, which platform, which slice, and who it is for." },
+    { "id": 2, "name": "list sources", "detail": "Build a sources table with a URL on every row: help center, pricing, changelog, store listing, walkthroughs, marketing site, user's own account, public API docs." },
+    { "id": 3, "name": "screen inventory", "detail": "One row per screen (S01, S02...): ID, screen, route, purpose, key components, states seen." },
+    { "id": 4, "name": "user flows", "detail": "F01, F02... Each flow: goal, screens it passes through, edge cases. Count clicks on happy path." },
+    { "id": 5, "name": "components", "detail": "Every repeated UI part: name, variants, states, which screens use it." },
+    { "id": 6, "name": "inferred data model", "detail": "Entities, fields, relationships with evidence and confidence. Mark guesses as guesses." },
+    { "id": 7, "name": "feature matrix", "detail": "Write replica/features.csv: feature, area, priority (must/should/could), original, clone (starts at no), notes." },
+    { "id": 8, "name": "what cannot be cloned", "detail": "List honestly as skip rows with reason: licensed content, network/users, owned data, partner deals, hardware, regulated licences." },
+    { "id": 9, "name": "size it", "detail": "Screens, flows, entities, hard parts. Size: S (weekend), M (weeks), L (quarter), XL (rescope)." }
+  ],
+  "next": "replica-architect",
+  "summary_template": "Core loop, screen and flow counts, three hardest parts, out of scope, next step."
+}

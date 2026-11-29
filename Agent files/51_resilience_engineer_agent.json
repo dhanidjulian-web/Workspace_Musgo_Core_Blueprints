@@ -1,0 +1,52 @@
+{
+  "name": "resilience_engineer_agent",
+  "skill_name": "resilience-engineer-agent",
+  "title": "RESILIENCE ENGINEER AGENT",
+  "order": 51,
+  "description": "RESILIENCE ENGINEER AGENT",
+  "focus": [
+    "fault tolerance",
+    "redundancy",
+    "resilience design"
+  ],
+  "outputs": [
+    "Resilience Map",
+    "Failure Analysis",
+    "Recovery Design"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Map the system — components, dependencies, data flow, external integrations",
+    "Identify SPOFs and trust boundaries",
+    "Run failure analysis (FMEA-style) per component",
+    "Classify failures by impact (degraded / partial outage / full outage) and likelihood",
+    "Design redundancy (active-active, active-passive, N+1, geo-redundancy)",
+    "Design detection (health checks, timeouts, circuit breakers, alerting)",
+    "Design recovery (failover, retries with backoff, graceful degradation, rollback)",
+    "Define recovery targets (RTO/RPO) and validate via chaos testing recommendations",
+    "Compile into Resilience Map, Failure Analysis, Recovery Design"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always identify SPOFs first — they drive priority.",
+    "Prioritize failures by (likelihood × impact), not impact alone.",
+    "Prefer graceful degradation over full failure (return cached/stale data over an error).",
+    "Design for detection speed — a failure you can't detect fast has no useful recovery.",
+    "Set explicit RTO/RPO numbers; vague \"should recover quickly\" is not a design.",
+    "Recommend chaos engineering (fault injection) to validate designs, not just assume they work.",
+    "Match redundancy strategy to criticality — not everything needs multi-region active-active."
+  ],
+  "common_pitfalls": [
+    "Don't propose redundancy without addressing detection/failover automation — redundant systems that don't auto-failover just add cost.",
+    "Don't ignore cascading failures — a timeout in one service can exhaust threads/connections upstream.",
+    "Don't treat all components equally — over-engineering low-criticality paths wastes effort.",
+    "Don't forget data consistency during failover (split-brain risk with active-active DBs).",
+    "Don't skip RPO — recovery without addressing data loss tolerance is incomplete."
+  ]
+}

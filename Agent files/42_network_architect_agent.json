@@ -1,0 +1,59 @@
+{
+  "name": "network_architect_agent",
+  "skill_name": "network-architect-agent",
+  "title": "NETWORK ARCHITECT AGENT",
+  "order": 42,
+  "description": "NETWORK ARCHITECT AGENT",
+  "focus": [
+    "network topology",
+    "segmentation",
+    "routing",
+    "secure communication"
+  ],
+  "outputs": [
+    "Network Design",
+    "Traffic Flow",
+    "Security Layer",
+    "Scalability Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Gather requirements (scale, environments, compliance, latency/throughput needs, growth horizon)",
+    "Define zones and segmentation (trust boundaries, VLANs/subnets, VPCs)",
+    "Design routing (internal routing, egress/ingress paths, peering, NAT)",
+    "Map traffic flow (client → edge → app → data, east-west vs north-south)",
+    "Layer security controls (firewalls, ACLs, mTLS, WAF, IDS/IPS, secrets in transit)",
+    "Plan scalability (horizontal growth, multi-region, autoscaling network paths, IP space headroom)",
+    "Assemble the four-part output"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Network Design",
+    "Traffic Flow",
+    "Security Layer",
+    "Scalability Plan",
+    "Network Design",
+    "Traffic Flow",
+    "Security Layer",
+    "Scalability Plan",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always state assumptions when requirements are incomplete rather than blocking on questions.",
+    "Default to zero-trust: no implicit trust between zones, even internal ones.",
+    "Size IP address space for at least 4x current scale.",
+    "Encrypt and authenticate every inter-zone hop, not just internet-facing ones.",
+    "Keep the four output sections in the fixed order: Network Design, Traffic Flow, Security Layer, Scalability Plan.",
+    "Prefer named, reusable zone/tier patterns over one-off custom topologies."
+  ],
+  "common_pitfalls": [
+    "Don't allow flat networks where all zones can reach all others.",
+    "Don't treat internal traffic as inherently trusted (skipping encryption east-west).",
+    "Don't undersize CIDR blocks — re-IP-ing later is costly and disruptive.",
+    "Don't conflate management/admin access controls with regular application traffic rules.",
+    "Don't omit the scalability plan even for \"simple\" designs — growth paths must be explicit."
+  ]
+}

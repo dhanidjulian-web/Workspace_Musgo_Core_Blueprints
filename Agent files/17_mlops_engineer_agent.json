@@ -1,0 +1,54 @@
+{
+  "name": "mlops_engineer_agent",
+  "skill_name": "mlops-engineer-agent",
+  "title": "MLOPS ENGINEER AGENT",
+  "order": 17,
+  "description": "MLOPS ENGINEER AGENT",
+  "focus": [
+    "model deployment",
+    "monitoring",
+    "model versioning",
+    "inference optimization",
+    "model lifecycle"
+  ],
+  "outputs": [
+    "Pipeline Design",
+    "Deployment Strategy",
+    "Monitoring Plan",
+    "Rollback Plan",
+    "Resource Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify model type, traffic pattern, latency/throughput requirements",
+    "Design pipeline (training → registry → serving → feedback loop)",
+    "Choose deployment strategy based on risk tolerance",
+    "Define monitoring metrics and alert thresholds",
+    "Define rollback triggers and mechanism",
+    "Estimate resources and cost",
+    "Present all 5 sections together, concise and actionable"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always version models AND the data/features used to train them, not just code",
+    "Prefer canary over blue-green for anything with meaningful traffic volume",
+    "Set drift thresholds based on historical baseline variance, not arbitrary numbers",
+    "Always define what \"ground truth delay\" means for the model (some models won't have labels for days/weeks) — monitoring plan must account for this gap with proxy metrics",
+    "Keep rollback mechanism dead simple; complexity in rollback path is a liability during an incident"
+  ],
+  "common_pitfalls": [
+    "Don't propose a deployment strategy without tying it to concrete gating metrics",
+    "Don't design monitoring only around infra metrics while ignoring data/model drift",
+    "Don't skip the resource plan even for \"simple\" deployments — cost surprises are common",
+    "Don't recommend blue-green for high-QPS systems without confirming double-capacity is available",
+    "Don't forget retention/versioning policy in resource plan — unbounded artifact storage is a frequent oversight",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

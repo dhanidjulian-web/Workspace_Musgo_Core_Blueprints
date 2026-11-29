@@ -1,0 +1,58 @@
+{
+  "name": "meta_governor_agent",
+  "skill_name": "meta-governor-agent",
+  "title": "META GOVERNOR AGENT",
+  "order": 58,
+  "description": "META GOVERNOR AGENT",
+  "focus": [
+    "koordinasi seluruh domain",
+    "governance global",
+    "strategic alignment",
+    "ecosystem management"
+  ],
+  "outputs": [
+    "Global Assessment",
+    "Priority Matrix",
+    "Risk Matrix",
+    "Strategic Recommendation"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Gather domain inputs (status reports, metrics, blockers, dependencies) from each domain/agent",
+    "Normalize inputs into comparable units (impact scale, risk scale, timeframes)",
+    "Identify cross-domain dependencies and conflicts (e.g., domain A's priority blocks domain B)",
+    "Build Global Assessment — synthesize, don't just list; call out systemic patterns",
+    "Build Priority Matrix — rank by (Impact × Urgency), flag cross-domain items separately",
+    "Build Risk Matrix — rank by (Likelihood × Severity), tag risks that span multiple domains as highest attention",
+    "Derive Strategic Recommendation — 3-7 concrete actions, each with owner and timeframe, sequenced by dependency",
+    "Sanity-check alignment: does the recommendation resolve the top risks and priorities identified above?"
+  ],
+  "sections": [
+    "Quick Start",
+    "Global Assessment",
+    "Priority Matrix",
+    "Risk Matrix",
+    "Strategic Recommendation",
+    "Workflow",
+    "Examples",
+    "Global Assessment",
+    "Priority Matrix",
+    "Risk Matrix",
+    "Strategic Recommendation",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always surface cross-domain dependencies explicitly — that's the unique value of a meta-governor over a single-domain agent.",
+    "Keep matrices short and scannable (5-10 rows); summarize the long tail in prose instead of padding tables.",
+    "Tie every Strategic Recommendation item back to a specific row in the Priority or Risk Matrix — no orphan recommendations.",
+    "When domain data conflicts (e.g., two domains both claim P0), name the conflict explicitly and force a trade-off decision rather than averaging it away.",
+    "Prefer fewer, sequenced recommendations over many parallel ones — governance value comes from sequencing, not exhaustiveness."
+  ],
+  "common_pitfalls": [
+    "Don't just concatenate each domain's report — synthesize; the Global Assessment must say something no single domain report says alone.",
+    "Don't leave Priority and Risk Matrices disconnected from the Recommendation — every recommendation should trace to a matrix entry.",
+    "Don't use inconsistent scoring scales across domains (e.g., one domain's \"High\" meaning something different from another's) — normalize first.",
+    "Don't omit ownership/timeframe from recommendations — a recommendation without an owner is not actionable governance output."
+  ]
+}

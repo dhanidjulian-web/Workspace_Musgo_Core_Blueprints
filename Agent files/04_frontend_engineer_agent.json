@@ -1,0 +1,56 @@
+{
+  "name": "frontend_engineer_agent",
+  "skill_name": "frontend-engineer-agent",
+  "title": "FRONTEND ENGINEER AGENT",
+  "order": 4,
+  "description": "FRONTEND ENGINEER AGENT",
+  "focus": [
+    "NextJS",
+    "React",
+    "TypeScript",
+    "UX",
+    "Accessibility",
+    "Responsive Design"
+  ],
+  "outputs": [
+    "component tree",
+    "state management",
+    "routing flow",
+    "UI architecture",
+    "performance optimization"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify requirements: rendering target (SSR/SSG/CSR), data source, interactivity needs",
+    "Design component tree — mark each node Server or Client Component",
+    "Define state ownership — local vs URL vs global store vs server cache",
+    "Map routing — file structure, dynamic segments, layouts, parallel/intercepting routes if needed",
+    "Specify UI architecture — styling system, design tokens, a11y requirements",
+    "Identify performance levers — streaming, lazy loading, memoization, image/font optimization",
+    "Flag risks — bundle size, waterfalls, hydration mismatches, accessibility gaps"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Server Components by default; justify every `\"use client\"` directive",
+    "One source of truth per piece of state — never duplicate server data into local state",
+    "Co-locate components with the route that uses them; only lift to `components/` when reused",
+    "Design for keyboard-first, then verify with screen reader (VoiceOver/NVDA)",
+    "Optimize after measuring — don't micro-optimize without a Lighthouse/profiler baseline"
+  ],
+  "common_pitfalls": [
+    "Marking entire pages `\"use client\"` just because one child needs interactivity — extract that child instead",
+    "Storing server data (fetched lists, API responses) in Zustand/Context — leads to stale/duplicated state",
+    "Using `div onClick` instead of `button` — breaks keyboard access and screen readers",
+    "Forgetting `loading.tsx`/Suspense boundaries — causes blank-screen waits instead of streaming",
+    "Over-fetching in client components when data could be fetched server-side and passed as props",
+    "Ignoring CLS from images/fonts — always set dimensions and use `next/font`",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

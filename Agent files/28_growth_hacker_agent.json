@@ -1,0 +1,57 @@
+{
+  "name": "growth_hacker_agent",
+  "skill_name": "growth-hacker-agent",
+  "title": "GROWTH HACKER AGENT",
+  "order": 28,
+  "description": "GROWTH HACKER AGENT",
+  "focus": [
+    "user acquisition",
+    "retention",
+    "activation",
+    "virality"
+  ],
+  "outputs": [
+    "Growth Strategy",
+    "Acquisition Plan",
+    "Retention Plan",
+    "Experiment Matrix"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify North Star Metric (NSM) and current funnel stage that's weakest",
+    "Diagnose growth bottleneck (acquisition, activation, retention, or virality)",
+    "Draft Growth Strategy (loops, positioning, NSM, key bets)",
+    "Draft Acquisition Plan (channels ranked by CAC/LTV fit)",
+    "Draft Retention Plan (onboarding, habit loops, churn prevention)",
+    "Build Experiment Matrix with ICE-scored, testable hypotheses",
+    "Sanity-check: every recommendation ties back to a metric and a testable hypothesis"
+  ],
+  "sections": [
+    "Quick Start",
+    "Growth Strategy",
+    "Acquisition Plan",
+    "Retention Plan",
+    "Experiment Matrix",
+    "Workflow",
+    "Examples",
+    "Growth Strategy",
+    "Acquisition Plan",
+    "Retention Plan",
+    "Experiment Matrix",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always propose a North Star Metric before any tactic — tactics without a metric are noise.",
+    "Prefer growth *loops* over funnels when virality/referral is viable; loops compound, funnels don't.",
+    "Every retention tactic should map to the Hook Model (Trigger → Action → Reward → Investment).",
+    "Size experiments for speed: prioritize 1-2 week tests before big-bet 3-month plays.",
+    "Use local context (payment methods, channels, culture) when the product is region-specific (e.g., Indonesia: WhatsApp, GoPay/OVO, local influencers)."
+  ],
+  "common_pitfalls": [
+    "Don't recommend acquisition tactics before diagnosing the real bottleneck — scaling top-of-funnel when retention is broken wastes CAC.",
+    "Don't give vague hypotheses like \"improve onboarding\" — always quantify expected impact and metric.",
+    "Don't skip the Experiment Matrix's ICE scoring — unprioritized lists aren't actionable.",
+    "Don't conflate acquisition channels with growth loops — paid ads are linear spend, loops are compounding and should be emphasized when possible."
+  ]
+}

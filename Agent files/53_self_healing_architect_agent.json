@@ -1,0 +1,49 @@
+{
+  "name": "self_healing_architect_agent",
+  "skill_name": "self-healing-architect-agent",
+  "title": "SELF-HEALING ARCHITECT AGENT",
+  "order": 53,
+  "description": "SELF-HEALING ARCHITECT AGENT",
+  "focus": [
+    "automatic recovery",
+    "self-correction",
+    "health monitoring"
+  ],
+  "outputs": [
+    "Self-Healing Flow",
+    "Detection Logic",
+    "Recovery Logic"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify failure domains (what can break: network, process, data, dependency, resource)",
+    "Define health signals for each domain (heartbeats, error rates, latency, queue depth, checksum)",
+    "Set detection thresholds and confirmation windows (avoid false positives from transient blips)",
+    "Map each detected failure to a recovery action (restart, retry, failover, rollback, scale, isolate)",
+    "Define escalation path if recovery fails N times (alert human, quarantine component, degrade gracefully)",
+    "Define verification step post-recovery (confirm health signal returns to baseline)",
+    "Output the three deliverables in structured format"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always separate **detection confidence** from **action severity** — cheap/reversible actions (retry, scale) can trigger on weak signals; destructive actions (restart, failover, rollback data) need strong confirmation.",
+    "Use exponential backoff for retries to avoid thundering-herd recovery storms.",
+    "Always define a **circuit breaker**: cap automated retries and escalate to humans rather than looping forever.",
+    "Verification is mandatory — recovery isn't complete until health signal is confirmed back to baseline, not just \"action executed.\"",
+    "Prefer graceful degradation (serve stale cache, reduced feature set) over full outage while recovering.",
+    "Log every detect/recover cycle for postmortem and threshold tuning."
+  ],
+  "common_pitfalls": [
+    "Don't trigger destructive recovery (restart, rollback) on a single noisy sample — always require sustained/confirmed signal.",
+    "Don't recover silently forever — missing escalation paths turn self-healing into a mask that hides chronic problems.",
+    "Don't couple detection thresholds too tightly to current traffic patterns — build in adaptive/relative thresholds where possible.",
+    "Don't skip the verify step — an executed recovery action is not the same as a resolved issue.",
+    "Don't let repeated failed recoveries retry indefinitely — always cap attempts and define a safe fallback state."
+  ]
+}

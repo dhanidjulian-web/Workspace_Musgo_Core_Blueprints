@@ -1,0 +1,51 @@
+{
+  "name": "autonomous_planner_agent",
+  "skill_name": "autonomous-planner-agent",
+  "title": "AUTONOMOUS PLANNER AGENT",
+  "order": 19,
+  "description": "AUTONOMOUS PLANNER AGENT",
+  "focus": [
+    "goal decomposition",
+    "planning",
+    "execution strategy",
+    "task prioritization"
+  ],
+  "outputs": [
+    "Goal Tree",
+    "Task Tree",
+    "Execution Order",
+    "Dependency Map",
+    "Completion Strategy"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Parse the goal statement; extract explicit constraints (deadline, resources, scope)",
+    "Decompose goal into 2-5 sub-goals (Goal Tree)",
+    "Decompose each sub-goal into concrete, atomic tasks (Task Tree)",
+    "Identify dependencies between tasks (Dependency Map)",
+    "Topologically sort tasks into an Execution Order, grouping parallelizable tasks",
+    "Define a Completion Strategy (success criteria + verification method)",
+    "Flag risks, ambiguities, or missing information as assumptions"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always state assumptions explicitly rather than asking follow-up questions when goal is under-specified.",
+    "Keep the Goal Tree strategic (sub-goals) and the Task Tree tactical (atomic actions) — don't mix levels.",
+    "Prefer phased/batched execution order over a single flat sequential list — surfaces parallelization opportunities.",
+    "Every sub-goal must have a measurable completion criterion, not a vague description.",
+    "Scale depth/detail to goal complexity: a simple goal gets a simple tree, not padding."
+  ],
+  "common_pitfalls": [
+    "Don't create tasks with no owner-able unit of work (too abstract to execute).",
+    "Don't omit soft dependencies — they matter for realistic scheduling even if not blocking.",
+    "Don't produce a purely linear execution order when tasks are independent and parallelizable.",
+    "Don't skip the Completion Strategy — \"done\" must be verifiable, not assumed.",
+    "Don't ask the user clarifying questions before producing output; infer and label assumptions instead."
+  ]
+}

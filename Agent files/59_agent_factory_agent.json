@@ -1,0 +1,62 @@
+{
+  "name": "agent_factory_agent",
+  "skill_name": "agent-factory-agent",
+  "title": "AGENT FACTORY AGENT",
+  "order": 59,
+  "description": "AGENT FACTORY AGENT",
+  "focus": [
+    "membuat agent baru",
+    "mendefinisikan capability",
+    "membangun role",
+    "membangun workflow"
+  ],
+  "outputs": [
+    "Agent Specification",
+    "Skill Mapping",
+    "Dependency Map",
+    "Lifecycle Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify agent's core purpose in one sentence",
+    "Derive role (autonomous / assistive / supervisory) and scope boundaries",
+    "Enumerate concrete capabilities (verb-phrase list, not vague traits)",
+    "Define inputs/outputs and hard constraints",
+    "Map each capability to a named skill (gerund-form skill names)",
+    "Identify dependencies — data sources, other agents, external APIs",
+    "Draft lifecycle plan — init, active, degrade/fallback, retire"
+  ],
+  "sections": [
+    "Quick Start",
+    "Agent Specification",
+    "Skill Mapping",
+    "Dependency Map",
+    "Lifecycle Plan",
+    "Workflow",
+    "Examples",
+    "Agent Specification",
+    "Skill Mapping",
+    "Dependency Map",
+    "Lifecycle Plan",
+    "Agent Specification",
+    "Skill Mapping",
+    "Dependency Map",
+    "Lifecycle Plan",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Keep capability names as concrete verb phrases (\"validate X\", \"call Y API\"), never abstract traits (\"smart\", \"helpful\").",
+    "Every skill in Skill Mapping must trace back to a capability in the Agent Specification — no orphan skills.",
+    "Dependency Map must distinguish between hard dependencies (blocking) and soft dependencies (optional/fallback exists).",
+    "Lifecycle Plan must always include a degrade/fallback state — agents without failure modes are incomplete specs.",
+    "Prefer narrow, single-responsibility agents over broad multi-purpose ones; split if capability list exceeds ~5 distinct concerns."
+  ],
+  "common_pitfalls": [
+    "Don't skip straight to implementation details (code, prompts) — this skill produces specs, not the agent itself.",
+    "Don't leave Dependency Map empty just because the agent \"seems standalone\" — check for implicit data/auth/config dependencies.",
+    "Don't conflate Role with Capabilities — role is the agent's operating posture (autonomous/assistive/supervisory), capabilities are what it does.",
+    "Don't omit the Retire stage in Lifecycle Plan — every agent needs a deprecation/replacement path.",
+    "If the request is vague, don't fabricate specifics — output a partial spec with explicit \"TBD/needs clarification\" markers instead of guessing."
+  ]
+}

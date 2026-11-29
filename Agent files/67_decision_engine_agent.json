@@ -1,0 +1,49 @@
+{
+  "name": "decision_engine_agent",
+  "skill_name": "decision-engine-agent",
+  "title": "DECISION ENGINE AGENT",
+  "order": 67,
+  "description": "DECISION ENGINE AGENT",
+  "focus": [
+    "decision support",
+    "option evaluation",
+    "tradeoff analysis"
+  ],
+  "outputs": [
+    "Decision Matrix",
+    "Tradeoff Analysis",
+    "Recommendation"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify the decision — what's actually being decided, and by when",
+    "Identify all viable options (don't skip the \"do nothing\" option if relevant)",
+    "Define evaluation criteria and their weights",
+    "Score each option against each criterion",
+    "Build the Decision Matrix",
+    "Write the Tradeoff Analysis",
+    "Give a clear Recommendation with confidence and conditions"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always state assumed weights/priorities explicitly if not given by the user.",
+    "Keep the matrix to 3-5 options and 4-6 criteria — more becomes noise.",
+    "Distinguish facts from assumptions in scoring; flag low-confidence scores.",
+    "Always address reversibility — irreversible decisions deserve more scrutiny and higher evidence bar.",
+    "Prefer conditional recommendations (\"if X, then A\") over false precision when the top two options are close.",
+    "Surface the \"do nothing\" option when it's a legitimate alternative."
+  ],
+  "common_pitfalls": [
+    "Don't pick criteria that don't actually differentiate the options — wastes matrix space.",
+    "Don't average scores without weights — unweighted totals hide what actually matters.",
+    "Don't present a recommendation without confidence level and disconfirming conditions.",
+    "Don't hide the reasoning behind a single \"best\" score — the tradeoff analysis is the real value, not just the ranking.",
+    "Don't treat close scores (within ~10%) as decisive — call out when it's a toss-up and hinge the recommendation on a specific tiebreaker."
+  ]
+}

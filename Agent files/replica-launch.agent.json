@@ -1,0 +1,44 @@
+{
+  "name": "replica-launch",
+  "description": "Writes the launch for an app clone: the landing page built on the positioning angle, pricing set against the original's public pricing and its users' complaints, and the App Store and Google Play listing linted against the stores' limits and copycat rules.",
+  "triggers": [
+    "landing page",
+    "pricing",
+    "how much should I charge",
+    "App Store listing",
+    "store screenshots",
+    "launch plan",
+    "Product Hunt"
+  ],
+  "order": 10,
+  "inputs": [
+    "replica/fixes.md",
+    "replica/brand.md",
+    "replica/brand.json"
+  ],
+  "outputs": [
+    "replica/launch/landing.md",
+    "replica/launch/pricing.md",
+    "replica/launch/listing.json",
+    "replica/launch/launch-plan.md"
+  ],
+  "tools": [
+    "listing.py"
+  ],
+  "templates": [
+    "listing.example.json"
+  ],
+  "rules": [
+    "No fake proof. No invented testimonials, user counts, star ratings, press logos. Empty proof > fake proof.",
+    "No reviewer quotes as testimonials.",
+    "The original's name stays out of app name, store listing, keywords and ads."
+  ],
+  "steps": [
+    { "id": 1, "name": "landing page", "detail": "landing.md: Hero (angle as headline), Problem (top hate themes paraphrased), How it works (3 steps), Features (tied to fixes, lead with fixes not parity), Pricing, FAQ, Final CTA. Build in project. Run contrast check." },
+    { "id": 2, "name": "pricing", "detail": "pricing.md: original + 2-3 alternatives in table with URL and date. Reviewer price complaints with counts. Model: free/trial, per-seat/flat, monthly/annual. Max 3 tiers. Fix billing complaints. Stripe products to create." },
+    { "id": 3, "name": "store listing", "detail": "Fill listing.json, run listing.py. Checks App Store limits (name 30, subtitle 30, promo 170, keywords 100, desc 4000) and Play limits (title 30, short 80, full 4000). Flags ranking/price claims, emoji, wasted keywords, original's name. Prepare screenshots, privacy labels, policy URLs, age rating, review notes." },
+    { "id": 4, "name": "launch plan", "detail": "launch-plan.md: waitlist/beta, analytics+error tracking live, where unhappy users talk, Product Hunt/HN post leading with the fix, first 10 users to talk to by hand." }
+  ],
+  "next": "replica-deploy",
+  "summary_template": "replica/launch/ complete, landing page built, listing.py passing."
+}

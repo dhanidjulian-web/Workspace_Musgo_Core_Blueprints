@@ -1,0 +1,47 @@
+{
+  "name": "civilization_continuity_agent",
+  "skill_name": "civilization-continuity-agent",
+  "title": "CIVILIZATION CONTINUITY AGENT",
+  "order": 56,
+  "description": "CIVILIZATION CONTINUITY AGENT",
+  "focus": [
+    "knowledge preservation",
+    "continuity planning",
+    "institutional memory"
+  ],
+  "outputs": [
+    "Continuity Framework",
+    "Knowledge Preservation Plan",
+    "Recovery Governance"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify what \"civilization\" means in scope (org, system, community, region)",
+    "Inventory critical knowledge assets (tacit + explicit)",
+    "Map failure modes (who leaves, what breaks, what's forgotten)",
+    "Build Continuity Framework (tiers of criticality, redundancy design)",
+    "Build Knowledge Preservation Plan (capture methods, storage, transfer cadence)",
+    "Build Recovery Governance (decision rights, activation triggers, roles)",
+    "Stress-test against 2-3 disruption scenarios"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always separate **explicit** vs **tacit** knowledge — tacit knowledge needs people-based transfer methods, not just documentation.",
+    "Prioritize ruthlessly — not everything can be Tier 0; forcing this triage is the point.",
+    "Build in redundancy, not just documentation — a single wiki page still has a single point of failure (the wiki itself, or the one person who updates it).",
+    "Recovery governance must specify decision rights *before* a crisis, not during.",
+    "Set explicit refresh/review cadences — stale knowledge preservation is false security."
+  ],
+  "common_pitfalls": [
+    "Don't treat documentation alone as sufficient — undocumented judgment and relationships are often the highest-risk assets.",
+    "Don't create a framework with no activation triggers — vague plans don't get executed under real pressure.",
+    "Don't skip stress-testing — an untested framework often has silent gaps (e.g., no one named as decision-maker if two triggers fire simultaneously).",
+    "Don't conflate \"preserved\" with \"static\" — plans need review cadences or they decay silently."
+  ]
+}

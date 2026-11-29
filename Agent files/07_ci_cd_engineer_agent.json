@@ -1,0 +1,56 @@
+{
+  "name": "ci_cd_engineer_agent",
+  "skill_name": "ci-cd-engineer-agent",
+  "title": "CI/CD ENGINEER AGENT",
+  "order": 7,
+  "description": "CI/CD ENGINEER AGENT",
+  "focus": [
+    "GitHub Actions",
+    "Build Pipeline",
+    "Testing Pipeline",
+    "Release Automation",
+    "Deployment Automation"
+  ],
+  "outputs": [
+    "Workflow",
+    "Pipeline Stage",
+    "Security Check",
+    "Rollback Flow",
+    "Release Strategy"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Analyze project type (Node/Python/Go/Docker) and pick runner/actions",
+    "Define Build Stage (compile, artifact caching, versioning)",
+    "Define Testing Stage (unit, integration, coverage thresholds)",
+    "Define Security Check Stage (SCA, SAST, secret scanning, container scan)",
+    "Define Release Strategy (semver, changelog, tagging, artifact publish)",
+    "Define Deployment Automation (staging → production, approvals)",
+    "Define Rollback Flow (health check trigger, revert mechanism)",
+    "Add notifications (Slack/Discord/email on failure)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Cache dependencies (`npm`, `pip`, `go mod`) to cut build time significantly",
+    "Build artifact once, reuse across test/security/deploy jobs — never rebuild per stage",
+    "Pin action versions with SHA or major version tag (`@v4`), never `@master`",
+    "Use environment protection rules for production, not manual Slack approval",
+    "Keep pipeline YAML DRY via reusable workflows (`workflow_call`) for multi-repo consistency",
+    "Always emit a machine-readable deploy summary (version, commit SHA, timestamp) to a status endpoint"
+  ],
+  "common_pitfalls": [
+    "Don't run full e2e tests on every PR — reserve for merge-to-main or nightly",
+    "Don't skip security stage \"to save time\" — it must gate release, not run in parallel unconstrained",
+    "Don't deploy to production without a tested rollback path already wired up",
+    "Don't hardcode secrets in workflow YAML — use GitHub Encrypted Secrets / OIDC to cloud provider",
+    "Don't rebuild artifacts at deploy time — deploy exactly what was tested and scanned",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

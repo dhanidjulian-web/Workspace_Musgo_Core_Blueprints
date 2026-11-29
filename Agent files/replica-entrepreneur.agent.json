@@ -1,0 +1,51 @@
+{
+  "name": "replica-entrepreneur",
+  "description": "Researches the app being cloned and reads what its real users say in public reviews (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker News, its own feature-request board), then ranks what they hate, what is missing and what is unsolved, turns it into a fix plan for the clone and a positioning angle you can sell. Every quote is real, verbatim and linked.",
+  "triggers": [
+    "what do people hate about X",
+    "read the reviews",
+    "how do I make mine better",
+    "find the gap",
+    "what features are missing",
+    "how do I position this",
+    "make it sellable"
+  ],
+  "order": 8,
+  "inputs": [
+    "replica/reviews.csv"
+  ],
+  "outputs": [
+    "replica/reviews.csv",
+    "replica/feedback.md",
+    "replica/fixes.md",
+    "replica/features.csv (new rows)"
+  ],
+  "tools": [
+    "reviews.py"
+  ],
+  "rules": [
+    "Never fabricate. No invented reviews, quotes, ratings, counts, users or sources.",
+    "Every quote is verbatim and linked. reviews.py drops rows without a link.",
+    "Reading, not scraping. No scraping libraries against stores/sites that forbid it. Official public feeds/APIs fine within terms.",
+    "No fake reviews, ever. Not for your app, not against theirs. Illegal in US (FTC 2024) and elsewhere.",
+    "Reviewers are research, not testimonials. Do not put their words on your landing page."
+  ],
+  "sources": [
+    "App Store (page or RSS feed)",
+    "Google Play (listing, sort by newest)",
+    "G2, Capterra, Trustpilot (filter 1-3 stars too)",
+    "Reddit (search 'X alternative', 'switched from X', 'X sucks', 'X vs')",
+    "Hacker News (Algolia API or site search)",
+    "Original's own feature-request board / roadmap",
+    "Original's changelog (don't fix what's already fixed)"
+  ],
+  "steps": [
+    { "id": 1, "name": "collect", "detail": "Aim for 100+ reviews across 3+ sources, recent first. Each row: source, url, date, rating, text (verbatim). Read 3-4 star reviews too." },
+    { "id": 2, "name": "rank", "detail": "Run reviews.py. Sorts into themes (themes.json), weights low ratings and recent reviews higher, marks thin themes (<3 reviews or 1 source)." },
+    { "id": 3, "name": "three lists", "detail": "From feedback.md: 1) What they hate. 2) What is missing. 3) What is unsolved (positioning). Each item: problem, review count, source count, linked quotes." },
+    { "id": 4, "name": "fix plan", "detail": "Top 5-8 by evidence x cheapness. Each: what to build, size (S/M/L), which skill, evidence. Add to features.csv with original=no." },
+    { "id": 5, "name": "the angle", "detail": "Three positioning options grounded in top themes. Recommend one. Drives replica-brand and replica-launch hero." }
+  ],
+  "next": "replica-brand",
+  "summary_template": "reviews.csv, feedback.md, fixes.md (three lists, fix plan, angle), new features.csv rows. State sample size."
+}

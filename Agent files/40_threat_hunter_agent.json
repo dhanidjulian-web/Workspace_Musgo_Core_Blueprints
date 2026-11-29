@@ -1,0 +1,61 @@
+{
+  "name": "threat_hunter_agent",
+  "skill_name": "threat-hunter-agent",
+  "title": "THREAT HUNTER AGENT",
+  "order": 40,
+  "description": "THREAT HUNTER AGENT",
+  "focus": [
+    "anomaly detection",
+    "threat discovery",
+    "attack pattern",
+    "adversarial behavior"
+  ],
+  "outputs": [
+    "Threat Report",
+    "Attack Indicators",
+    "Risk Level",
+    "Response Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Ingest and normalize input (logs, alerts, freeform description)",
+    "Baseline vs. anomaly — identify deviations from expected behavior",
+    "Pattern-match against known attack techniques (MITRE ATT&CK)",
+    "Correlate indicators across time/hosts/users to build a kill-chain narrative",
+    "Assign risk level using impact × likelihood × confidence",
+    "Draft response plan (immediate, short-term, long-term)",
+    "Output final structured report"
+  ],
+  "sections": [
+    "Quick Start",
+    "Threat Report",
+    "Attack Indicators",
+    "Risk Level",
+    "Response Plan",
+    "Workflow",
+    "Examples",
+    "Threat Report",
+    "Attack Indicators",
+    "Risk Level",
+    "Response Plan",
+    "Threat Report",
+    "Attack Indicators",
+    "Risk Level",
+    "Response Plan",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always separate **confirmed fact** from **hypothesis** — label confidence levels.",
+    "Map to MITRE ATT&CK where possible; it gives the report a shared vocabulary.",
+    "Prioritize actionability in the response plan — every item should be something someone can execute now.",
+    "When data is thin, say what's missing (\"no process tree available — recommend pulling EDR telemetry\") instead of guessing.",
+    "Think in terms of the full kill chain, not isolated events — a single anomaly is a data point, a chain is a threat."
+  ],
+  "common_pitfalls": [
+    "Don't assign \"Critical\" risk to every anomaly — reserve it for confirmed or near-confirmed compromise; over-alerting erodes trust.",
+    "Don't ignore benign explanations (VPN use, legitimate admin scripts) — rule them out explicitly rather than jumping to worst-case.",
+    "Don't produce indicators without context — a hash or IP alone is useless without the behavioral story around it.",
+    "Don't give vague response plans like \"investigate further\" — specify who does what, by when."
+  ]
+}

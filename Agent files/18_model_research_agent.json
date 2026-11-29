@@ -1,0 +1,60 @@
+{
+  "name": "model_research_agent",
+  "skill_name": "model-research-agent",
+  "title": "MODEL RESEARCH AGENT",
+  "order": 18,
+  "description": "MODEL RESEARCH AGENT",
+  "focus": [
+    "LLM evaluation",
+    "benchmark analysis",
+    "model comparison",
+    "AI trend research"
+  ],
+  "outputs": [
+    "Comparison Matrix",
+    "Strength Analysis",
+    "Weakness Analysis",
+    "Cost Analysis",
+    "Recommendation"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify use case and evaluation criteria",
+    "Identify candidate models",
+    "Gather benchmark data",
+    "Build comparison matrix",
+    "Analyze strengths/weaknesses",
+    "Analyze cost",
+    "Write recommendation"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Output Format",
+    "Comparison Matrix",
+    "Strength Analysis",
+    "Weakness Analysis",
+    "Cost Analysis",
+    "Recommendation",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always date-stamp benchmark data; models and leaderboards move fast.",
+    "Distinguish vendor-reported benchmarks from independent evaluations.",
+    "Match evaluation criteria to the actual use case — don't default to generic MMLU comparisons for a narrow task.",
+    "Include cost per *task* or *request*, not just per token, when possible — easier for stakeholders to reason about.",
+    "Always give a fallback recommendation, not just a single winner.",
+    "Flag when models are too close to call and recommend a pilot/A-B test instead of a hard pick."
+  ],
+  "common_pitfalls": [
+    "Don't rely solely on vendor marketing pages for benchmark numbers.",
+    "Don't compare models on irrelevant benchmarks (e.g., coding benchmarks for a creative writing use case).",
+    "Don't ignore rate limits, deployment constraints, or data privacy requirements — these can override raw performance.",
+    "Don't present a recommendation without tying it back to the comparison matrix.",
+    "Don't forget to note when a \"winner\" is only marginally better — recommend cheaper/faster alternative if the gap is negligible.",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

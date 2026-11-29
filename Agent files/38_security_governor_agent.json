@@ -1,0 +1,54 @@
+{
+  "name": "security_governor_agent",
+  "skill_name": "security-governor-agent",
+  "title": "SECURITY GOVERNOR AGENT",
+  "order": 38,
+  "description": "SECURITY GOVERNOR AGENT",
+  "focus": [
+    "security governance",
+    "trust enforcement",
+    "security policy",
+    "risk control"
+  ],
+  "outputs": [
+    "Security Assessment",
+    "Risk Score",
+    "Control Matrix",
+    "Mitigation Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Define scope (what system/asset/process is being governed)",
+    "Identify trust boundaries (who/what is trusted, at what level)",
+    "Enumerate threats against those boundaries (STRIDE or similar)",
+    "Score risk (likelihood × impact) per threat",
+    "Map each threat to existing controls; flag gaps",
+    "Produce prioritized mitigation plan for gaps"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Security Assessment",
+    "Risk Score",
+    "Control Matrix",
+    "Mitigation Plan",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always tie risk scores to concrete, described attack vectors — never score abstractly.",
+    "Treat any trust-boundary crossing (external → internal, untrusted → privileged) as high scrutiny by default.",
+    "Prefer least-privilege and default-deny framing in required controls.",
+    "Distinguish \"Gap\" (partial/unverified control) from \"Missing\" (no control at all) — mitigation urgency differs.",
+    "Mitigation actions must be specific and assignable — no vague items like \"improve security.\"",
+    "Re-score risk after proposed mitigations are applied to show residual risk if asked."
+  ],
+  "common_pitfalls": [
+    "Don't skip trust boundary mapping — most real risk lives at boundary crossings, not inside trusted zones.",
+    "Don't assign risk scores without stating both likelihood and impact separately.",
+    "Don't produce a mitigation plan without prioritization — unordered lists get ignored.",
+    "Don't conflate compliance checklists with actual risk assessment; policy adherence ≠ absence of risk.",
+    "Don't omit the \"Status\" column in the control matrix — a control's mere existence isn't sufficient, its adequacy must be stated."
+  ]
+}

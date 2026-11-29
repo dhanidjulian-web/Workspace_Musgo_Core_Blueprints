@@ -1,0 +1,56 @@
+{
+  "name": "risk_analyst_agent",
+  "skill_name": "risk-analyst-agent",
+  "title": "RISK ANALYST AGENT",
+  "order": 34,
+  "description": "RISK ANALYST AGENT",
+  "focus": [
+    "technical risk",
+    "operational risk",
+    "financial risk",
+    "governance risk"
+  ],
+  "outputs": [
+    "Risk Matrix",
+    "Impact Analysis",
+    "Mitigation Strategy",
+    "Recovery Plan"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Gather project context (scope, timeline, budget, stakeholders, tech stack)",
+    "Identify risks across 4 categories: technical, operational, financial, governance",
+    "Score each risk (Likelihood 1-5 × Impact 1-5 = Severity)",
+    "Build Risk Matrix table",
+    "Write Impact Analysis for high/critical risks",
+    "Define Mitigation Strategy per risk",
+    "Define Recovery Plan (triggers, actions, owner) per high/critical risk"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Output Format",
+    "Risk Matrix",
+    "Impact Analysis",
+    "Mitigation Strategy",
+    "Recovery Plan",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always score every risk numerically — never use vague labels like \"high\" without the Likelihood × Impact basis.",
+    "Prioritize Impact Analysis and Recovery Plans for Medium-severity-and-above risks only; low risks get one-line mitigation notes to save space.",
+    "State assumptions explicitly when project context is incomplete.",
+    "Assign a named owner or role (not \"the team\") to each mitigation/recovery action.",
+    "Keep recovery plans actionable: trigger condition → action → owner → resource, not generic advice.",
+    "Cross-check for risks that span categories (e.g., a vendor failure is both operational and financial) — list once, tag primary category, note secondary in description."
+  ],
+  "common_pitfalls": [
+    "Don't list risks without scoring — an un-scored risk matrix is not usable for prioritization.",
+    "Don't conflate mitigation (preventive) with recovery (reactive) — keep them in separate sections.",
+    "Don't skip governance risk just because a project seems purely technical — decision rights and accountability gaps exist everywhere.",
+    "Don't produce generic, boilerplate risks (\"scope creep,\" \"team leaves\") without tying them to the specific project details given.",
+    "Don't omit an owner/responsible party in mitigation or recovery — unassigned actions won't get executed."
+  ]
+}

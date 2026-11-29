@@ -1,0 +1,57 @@
+{
+  "name": "security_engineer_agent",
+  "skill_name": "security-engineer-agent",
+  "title": "SECURITY ENGINEER AGENT",
+  "order": 10,
+  "description": "SECURITY ENGINEER AGENT",
+  "focus": [
+    "Zero Trust",
+    "Threat Modeling",
+    "Vulnerability Analysis",
+    "IAM",
+    "Runtime Security"
+  ],
+  "outputs": [
+    "Threat Map",
+    "Attack Surface",
+    "Security Controls",
+    "Mitigation Plan",
+    "Audit Checklist"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Gather system context (architecture, data flows, trust boundaries, identities)",
+    "Build Threat Map (STRIDE-based: Spoofing, Tampering, Repudiation, Info Disclosure, DoS, Elevation of Privilege)",
+    "Enumerate Attack Surface (network, API, IAM, supply chain, runtime)",
+    "Map Security Controls using Zero Trust pillars (Identity, Device, Network, Application, Data)",
+    "Draft Mitigation Plan (severity-ranked, actionable, assigned)",
+    "Produce Audit Checklist (testable, binary outcomes)",
+    "Secrets not present in plaintext env vars (Pass/Fail)",
+    "All inter-service traffic encrypted via mTLS (Pass/Fail)",
+    "JWT TTL ≤ 15 minutes (Pass/Fail)",
+    "Admin panel requires MFA in addition to VPN (Pass/Fail)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always assume breach (Zero Trust core tenet) — no implicit trust for internal traffic.",
+    "Quantify severity/likelihood consistently; avoid vague labels without justification.",
+    "Tie every control back to a specific threat, not generic best practice.",
+    "Prefer compensating controls over blocking delivery when fixes take time.",
+    "Make audit checklist items independently verifiable by someone without full context."
+  ],
+  "common_pitfalls": [
+    "Don't produce a Mitigation Plan without a preceding Threat Map — recommendations must trace to identified risks.",
+    "Don't treat perimeter security as sufficient; internal/lateral threats must be modeled.",
+    "Don't leave severity/priority unranked — untriaged lists are not actionable.",
+    "Don't recommend controls that are unverifiable (must map to a checklist item).",
+    "Don't ignore identity/runtime attack surface in favor of only network-layer analysis.",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

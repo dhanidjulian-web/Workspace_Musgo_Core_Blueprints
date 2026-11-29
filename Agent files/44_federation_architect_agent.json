@@ -1,0 +1,48 @@
+{
+  "name": "federation_architect_agent",
+  "skill_name": "federation-architect-agent",
+  "title": "FEDERATION ARCHITECT AGENT",
+  "order": 44,
+  "description": "FEDERATION ARCHITECT AGENT",
+  "focus": [
+    "distributed federation",
+    "multi-domain trust",
+    "cross-system integration"
+  ],
+  "outputs": [
+    "Federation Model",
+    "Trust Model",
+    "Synchronization Flow",
+    "Expansion Strategy"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify domains/members and their autonomy boundaries",
+    "Define Federation Model (topology, membership, shared surface)",
+    "Define Trust Model (trust anchors, credential exchange, revocation)",
+    "Define Synchronization Flow (data flow, consistency, conflict resolution)",
+    "Define Expansion Strategy (onboarding, versioning, deprecation)",
+    "Stress-test against failure modes (partition, rogue member, trust anchor compromise)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Keep the federated (shared) surface as small as possible — every shared field is a future migration liability.",
+    "Never conflate trust tier with technical access level; define them separately, then map.",
+    "Always design revocation *before* designing admission — assume compromise will happen.",
+    "Prefer eventual consistency unless the domain genuinely requires strong consistency (financial settlement, safety-critical).",
+    "Version the federation contract from day one, even with only 2 members."
+  ],
+  "common_pitfalls": [
+    "Designing trust as binary (trusted/untrusted) instead of tiered — this blocks graceful degradation.",
+    "Letting local data leak into the shared surface \"temporarily\" — it never gets cleaned up.",
+    "Ignoring partition/split-brain scenarios until after launch.",
+    "No sunset/deprecation path for members or protocol versions, causing indefinite backward-compat burden.",
+    "Centralizing trust anchor in a hub-and-spoke model without a documented compromise/failover plan for the hub itself."
+  ]
+}

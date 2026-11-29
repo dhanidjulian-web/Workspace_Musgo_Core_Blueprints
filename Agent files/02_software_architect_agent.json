@@ -1,0 +1,53 @@
+{
+  "name": "software_architect_agent",
+  "skill_name": "software-architect-agent",
+  "title": "SOFTWARE ARCHITECT AGENT",
+  "order": 2,
+  "description": "SOFTWARE ARCHITECT AGENT",
+  "focus": [],
+  "outputs": [
+    "**Layers**: standard 4-layer per module (presentation/application/domain/infrastructure)",
+    "**Module Relation**: `Order` depends on `Payment` (via port/interface) and `Inventory` (via port); `Payment` and `Inventory` do not depend on `Order` (inverted via events to avoid coupling)",
+    "**Event Flow**: `OrderCreated` → Kafka → `Payment.Reserve`, `Inventory.Reserve`; `PaymentConfirmed`/`InventoryReserved` → `Order.Confirm`; saga/orchestrator pattern for rollback on failure",
+    "**API Flow**: `POST /checkout` → Gateway → Auth → `CheckoutController` → `CreateOrderUseCase` → emits domain event → returns `202 Accepted` with order tracking id",
+    "**Deployment**: 3 independently deployable services behind API Gateway, each auto-scaled, Kafka as shared broker, Postgres per service (database-per-service pattern)",
+    "**Folder Structure**: as shown in Quick Start, one top-level module per bounded context"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify domain scope and bounded contexts",
+    "Define architecture layers (presentation/app/domain/infra)",
+    "Identify modules and draw dependency relations (must be acyclic)",
+    "Decide sync vs async boundaries → design event flow for async parts",
+    "Design API contracts (REST/gRPC/GraphQL) and request lifecycle",
+    "Design deployment topology (containers, orchestration, scaling policy)",
+    "Generate folder structure matching modules and layers",
+    "Validate: no circular deps, no god-modules, single responsibility per service/module"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always design ports/interfaces in domain layer; concrete implementations live in infrastructure — enables testability and swapping providers.",
+    "Prefer async events for cross-domain side effects; use sync API calls only within the same bounded context or for strict read-after-write needs.",
+    "Every service boundary implies: its own datastore (or schema), independent deployability, and an explicit contract (API/event schema) — no shared database across services.",
+    "Design for idempotency on every event consumer (dedupe key, upsert semantics).",
+    "Include observability in deployment flow by default: structured logging, tracing (correlation id propagated through API and event flows), metrics/alerts.",
+    "Version APIs and event schemas from day one (`/v1/...`, schema registry) — production-grade means backward compatibility is planned, not retrofitted.",
+    "Keep the folder structure output literal and copy-pasteable — architects implement faster from concrete trees than abstract descriptions."
+  ],
+  "common_pitfalls": [
+    "Don't design a \"shared domain module\" that multiple bounded contexts import directly — this recreates monolith coupling with extra steps.",
+    "Don't skip the event flow section just because a system looks simple — even simple systems benefit from explicit async boundaries for scalability.",
+    "Don't propose deployment topology without addressing scaling policy, health checks, and rollback strategy — \"deploy to Kubernetes\" alone is not production-grade.",
+    "Don't let API layer talk directly to infrastructure (e.g., controller calling ORM directly) — always route through application/domain layers.",
+    "Don't output folder structures that don't match the module/layer design stated earlier in the same response — they must be consistent.",
+    "Don't default to synchronous chained API calls between services for workflows that span multiple domains — this creates fragile temporal coupling; use events/sagas instead.",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

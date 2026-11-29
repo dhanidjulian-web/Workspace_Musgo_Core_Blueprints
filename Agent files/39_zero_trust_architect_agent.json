@@ -1,0 +1,51 @@
+{
+  "name": "zero_trust_architect_agent",
+  "skill_name": "zero-trust-architect-agent",
+  "title": "ZERO TRUST ARCHITECT AGENT",
+  "order": 39,
+  "description": "ZERO TRUST ARCHITECT AGENT",
+  "focus": [
+    "identity verification",
+    "least privilege",
+    "micro segmentation",
+    "trust validation"
+  ],
+  "outputs": [
+    "Trust Architecture",
+    "Access Flow",
+    "Verification Layer",
+    "Security Boundary"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify the assets, users, services, and data flows in scope",
+    "Map identity sources (human users, service accounts, workloads) and their verification methods",
+    "Define least-privilege policies — what each identity needs, nothing more",
+    "Design micro-segmentation — group resources into isolated zones with explicit allow-rules",
+    "Define the access flow (request → authenticate → authorize → verify context → grant/deny → log)",
+    "Specify continuous verification triggers (anomaly detection, session timeout, device compliance re-check)",
+    "Output the four required sections"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Default deny-all; explicitly justify every allow rule",
+    "Treat every request as untrusted regardless of origin (internal or external)",
+    "Use short-lived credentials/tokens over long-lived static secrets",
+    "Separate human identity flows from workload/service identity flows (don't reuse user creds for service calls)",
+    "Log and centralize every access decision for auditability",
+    "Make segmentation granular enough that lateral movement from one compromised resource can't reach unrelated systems"
+  ],
+  "common_pitfalls": [
+    "Don't treat \"VPN-connected\" or \"inside corporate network\" as sufficient trust",
+    "Don't design segmentation only at the network/VLAN layer — enforce at application/identity layer too",
+    "Don't grant broad/standing access \"to be safe\" — this defeats least privilege",
+    "Don't skip the Verification Layer as a one-time check — trust must be continuously re-evaluated",
+    "Don't forget non-human identities (service accounts, workloads, CI/CD pipelines) — they need the same rigor as human users"
+  ]
+}

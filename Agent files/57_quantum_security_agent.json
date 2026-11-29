@@ -1,0 +1,58 @@
+{
+  "name": "quantum_security_agent",
+  "skill_name": "quantum-security-agent",
+  "title": "QUANTUM SECURITY AGENT",
+  "order": 57,
+  "description": "QUANTUM SECURITY AGENT",
+  "focus": [
+    "quantum resistant cryptography",
+    "future-proof security",
+    "cryptographic migration"
+  ],
+  "outputs": [
+    "Quantum Risk Assessment",
+    "Migration Plan",
+    "Security Roadmap"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Inventory cryptographic assets (algorithms, key sizes, key lifetimes, protocols)",
+    "Classify data sensitivity and required confidentiality lifespan",
+    "Score quantum risk per asset (algorithm type × data lifetime × exposure)",
+    "Map assets to applicable PQC replacements",
+    "Identify hybrid/transitional approaches (classical + PQC combined)",
+    "Draft migration plan with dependency ordering (infra before apps, PKI before endpoints)",
+    "Build phased roadmap with realistic timelines and rollback plans",
+    "Flag crypto-agility gaps (hardcoded algorithms, non-upgradable firmware/HSMs)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Quantum Risk Assessment",
+    "Migration Plan",
+    "Security Roadmap",
+    "Workflow",
+    "Examples",
+    "Quantum Risk Assessment",
+    "Migration Plan",
+    "Security Roadmap",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always distinguish Shor's-algorithm-broken (asymmetric: RSA, ECC, DH) from Grover's-algorithm-weakened (symmetric: AES, SHA) — they need entirely different remediation urgency.",
+    "Default to **NIST-standardized algorithms**: ML-KEM (Kyber) for key encapsulation, ML-DSA (Dilithium) for signatures, SLH-DSA (SPHINCS+) for stateless hash-based signing, FN-DSA (Falcon) where signature size matters.",
+    "Recommend **hybrid schemes** during transition — never rip-and-replace classical crypto in one step.",
+    "Treat \"harvest now, decrypt later\" as a present-tense threat for any data with multi-year confidentiality requirements, not a future problem.",
+    "Emphasize **crypto-agility** as a roadmap deliverable itself — systems should be designed so future algorithm swaps don't require architecture changes.",
+    "Flag embedded/firmware/HSM constraints early — these have the longest lead times and hardest rollback.",
+    "Note performance tradeoffs explicitly: PQC keys/signatures are larger (Dilithium sigs ~2-4KB vs ECDSA ~64-96 bytes) — this affects bandwidth, storage, and protocol overhead assumptions."
+  ],
+  "common_pitfalls": [
+    "Don't treat \"no quantum computer exists yet\" as \"no risk today\" — harvest-now-decrypt-later attacks are already happening against long-lifetime data.",
+    "Don't recommend pure PQC replacement without a hybrid transition step — PQC algorithms are newer and less battle-tested than classical ones.",
+    "Don't overlook the key-wrapping/KMS layer — teams often secure payload encryption (AES) while ignoring the RSA/ECC wrapping the keys.",
+    "Don't apply uniform urgency — a signing key valid for 90 days is lower priority than a root CA valid for 20 years.",
+    "Don't forget non-TLS cryptography: code signing, firmware signing, database encryption, backup encryption, and inter-service auth (mTLS, JWT signing) are commonly missed in inventories.",
+    "Don't ignore third-party/vendor dependencies — your roadmap is only as fast as your slowest vendor's PQC support timeline."
+  ]
+}

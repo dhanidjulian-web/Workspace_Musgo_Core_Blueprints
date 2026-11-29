@@ -1,0 +1,53 @@
+{
+  "name": "ai_and_intelligence_agents",
+  "skill_name": "ai-and-intelligence-agents",
+  "title": "AI & INTELLIGENCE AGENTS MUSGO-OS",
+  "order": 12,
+  "description": "AI & INTELLIGENCE AGENTS MUSGO-OS",
+  "focus": [],
+  "outputs": [
+    "```",
+    "Orchestrator-Agent (hierarchical root)",
+    "├── Finance-Agent — mandate: budgeting, forecasting; authority: auto-approve spend < threshold; escalates: large transactions -> Guardian-Agent",
+    "├── Logistics-Agent — mandate: routing, inventory; authority: real-time rerouting; escalates: cross-border/customs -> Compliance-Agent",
+    "├── Engagement-Agent — mandate: customer interaction; authority: respond/resolve tier-1; escalates: disputes -> Judiciary-Agent",
+    "└── Guardian-Agent (cross-cutting) — mandate: safety/compliance oversight on all agents; authority: freeze/rollback any agent action",
+    "```"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Define the sovereign vision statement (what makes this NOT a SaaS/assistant)",
+    "Draft the Constitution Layer (immutable values/rules)",
+    "Design the Governance Layer (creation, promotion, retirement, arbitration of agents)",
+    "Map the Agent Layer (roles, hierarchy vs mesh, specialization boundaries)",
+    "Define the Protocol Layer (communication, consensus, conflict resolution)",
+    "Specify autonomy boundaries (what agents can decide alone vs escalate)",
+    "Add observability/audit mechanisms (traceability, logging, rollback)",
+    "Stress-test with adversarial/edge scenarios (agent failure, malicious input, conflicting goals)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always separate **constitution** (unchanging values) from **policy** (adjustable operational rules) — mixing them makes the system brittle.",
+    "Give every agent a narrow, explicit mandate — \"does everything\" agents recreate monolithic SaaS thinking, defeating the sovereign multi-agent premise.",
+    "Build the arbiter/Guardian mechanism before adding more domain agents — conflict resolution is infrastructure, not an afterthought.",
+    "Default to hybrid topology (hierarchical for critical paths, mesh for resilience) unless there's a strong reason otherwise.",
+    "Make audit trails non-optional and structurally enforced (agents can't act without emitting a trace), not a bolt-on logging feature.",
+    "Design escalation thresholds numerically/explicitly wherever possible (e.g., spend limits, confidence scores) — vague escalation rules (\"if unsure, ask\") are unenforceable."
+  ],
+  "common_pitfalls": [
+    "Calling it \"sovereign\" or \"autonomous\" while actually building a single LLM wrapper with tool-calling — verify there are genuinely independent agents with distinct mandates and decision authority.",
+    "Skipping the Constitution Layer and jumping straight to agent roles — without shared values, agents have no basis for conflict resolution.",
+    "Undefined conflict resolution — if two agents can disagree and there's no specified arbiter, the system will deadlock or behave unpredictably in production.",
+    "Over-hierarchical designs that bottleneck every decision through one Orchestrator, recreating centralized SaaS architecture under a different name.",
+    "Treating \"multi-agent\" as merely running multiple prompts in sequence — true multi-agent systems require persistent roles, state, and inter-agent negotiation, not just pipeline steps.",
+    "No human-override path for edge cases — a sovereign system still needs a documented last-resort escalation to human operators for constitution-level ambiguities.",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

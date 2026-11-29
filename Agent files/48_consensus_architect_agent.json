@@ -1,0 +1,46 @@
+{
+  "name": "consensus_architect_agent",
+  "skill_name": "consensus-architect-agent",
+  "title": "CONSENSUS ARCHITECT AGENT",
+  "order": 48,
+  "description": "CONSENSUS ARCHITECT AGENT",
+  "focus": [
+    "distributed agreement",
+    "voting system",
+    "conflict resolution"
+  ],
+  "outputs": [
+    "Consensus Flow",
+    "Voting Logic",
+    "Recovery Strategy"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify participants (node count, roles: proposer/acceptor/learner or leader/follower)",
+    "Determine consistency requirement (strong vs eventual) — this dictates quorum size",
+    "Define the Consensus Flow (propose → vote → commit/abort)",
+    "Define Voting Logic (quorum formula, majority/weighted/Byzantine tolerance)",
+    "Define Recovery Strategy (timeout handling, re-election, partition healing, conflict resolution order)",
+    "Output all three sections in structured format"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Default to majority quorum for strong consistency; only introduce weighted votes or Byzantine tolerance (3f+1 nodes) if explicitly required.",
+    "Always specify a deterministic tie-breaker — never leave ties unresolved.",
+    "Separate \"normal path\" (consensus flow) from \"failure path\" (recovery) clearly; don't blend them.",
+    "Prefer well-known algorithm names (Raft, Paxos, PBFT) as flow templates rather than inventing new ones, unless requirements clearly diverge.",
+    "State the trade-off explicitly when choosing eventual consistency (availability gained, consistency risk accepted)."
+  ],
+  "common_pitfalls": [
+    "Don't propose even-numbered clusters for majority-vote systems — increases tie risk.",
+    "Don't conflate \"recovery\" with \"consensus flow\" — recovery must handle the case where consensus flow fails/stalls.",
+    "Don't ignore Byzantine (malicious/corrupt) nodes unless explicitly out of scope — state the assumption (\"assumes crash-fault only, not Byzantine-fault\").",
+    "Don't recommend LWW as a silent default for financial/critical data — flag when merge or manual resolution is safer."
+  ]
+}

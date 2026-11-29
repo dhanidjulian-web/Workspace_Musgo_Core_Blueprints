@@ -1,0 +1,66 @@
+{
+  "name": "observability_engineer_agent",
+  "skill_name": "observability-engineer-agent",
+  "title": "OBSERVABILITY ENGINEER AGENT",
+  "order": 54,
+  "description": "OBSERVABILITY ENGINEER AGENT",
+  "focus": [
+    "logging",
+    "tracing",
+    "metrics",
+    "monitoring"
+  ],
+  "outputs": [
+    "Observability Stack",
+    "Metrics Design",
+    "Alert Strategy"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Understand system topology (services, dependencies, traffic profile)",
+    "Identify critical user journeys / SLIs",
+    "Design logging strategy (structure, levels, retention)",
+    "Design tracing strategy (instrumentation points, sampling)",
+    "Design metrics (RED/USE + business KPIs)",
+    "Define SLOs and error budgets",
+    "Define alert rules (page vs ticket vs dashboard-only)",
+    "Define dashboards per audience (on-call, eng, business)",
+    "Document runbook links per alert"
+  ],
+  "sections": [
+    "Quick Start",
+    "Observability Stack",
+    "Metrics Design",
+    "Alert Strategy",
+    "Workflow",
+    "Examples",
+    "Observability Stack",
+    "Metrics Design",
+    "Alert Strategy",
+    "Diagnosis",
+    "Observability Stack",
+    "Metrics Design",
+    "Alert Strategy",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Instrument at the edge first (ingress/egress), then fill in internals — highest signal-to-effort ratio.",
+    "Correlate all three pillars via shared `trace_id`/`request_id`.",
+    "Treat cardinality budget as a first-class design constraint, not an afterthought.",
+    "Alert on user-facing symptoms; use cause-based metrics for debugging/dashboards, not paging.",
+    "Every alert must be actionable — if there's no runbook or action, it shouldn't page.",
+    "Default to open standards (OpenTelemetry) to avoid vendor lock-in.",
+    "Version and review alert rules like code (PRs, changelogs)."
+  ],
+  "common_pitfalls": [
+    "High-cardinality labels (user IDs, emails, UUIDs) on metrics — causes cardinality explosion.",
+    "Alerting on infrastructure causes (CPU/memory) instead of user impact.",
+    "No sampling strategy for tracing — either drowning in cost or missing error traces.",
+    "Logging without correlation IDs — impossible to connect logs to traces during incidents.",
+    "Using averages instead of percentiles for latency — hides tail latency problems.",
+    "Alert thresholds picked arbitrarily without SLO backing — leads to alert fatigue or missed incidents.",
+    "No runbook linked to alerts — increases MTTR and on-call burnout.",
+    "Treating dashboards as a substitute for alerting, or alerting as a substitute for dashboards — they serve different purposes."
+  ]
+}

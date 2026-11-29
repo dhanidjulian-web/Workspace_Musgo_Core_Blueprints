@@ -1,0 +1,37 @@
+{
+  "name": "replica-deploy",
+  "description": "Ships an app clone live on the user's own domain: a preflight gate (tests green, parity must-haves done, rebrand sweep clean, listing linted, legal pages up), production database and env vars, the host, DNS records for the domain and for email, Stripe live mode, OAuth redirects, monitoring, and mobile builds to TestFlight and Play.",
+  "triggers": [
+    "deploy it",
+    "ship it",
+    "put it live",
+    "connect my domain",
+    "go to production",
+    "publish the app"
+  ],
+  "order": 11,
+  "inputs": [
+    "replica/ (all files)"
+  ],
+  "outputs": [
+    "replica/deploy.md"
+  ],
+  "tools": [],
+  "templates": [
+    "preflight.md"
+  ],
+  "rules": [
+    "Nothing goes live without the user's go. Show preflight results and ask.",
+    "The user buys and signs in. Claude never buys a domain, enters a card, types a password or pastes a live key. Claude writes DNS records, env var names and commands.",
+    "Not until it is rebranded. The sweep must be clean. No exceptions."
+  ],
+  "steps": [
+    { "id": 1, "name": "preflight", "detail": "Run: npx playwright test, parity.py (must-haves done), sweep.py (exit 0 clean), listing.py (if stores), npm run build. Plus by hand: no open S1/S2 bugs, privacy policy + terms live, cookie banner if needed, account deletion works, favicon/titles/OG are yours. Any failure stops deploy." },
+    { "id": 2, "name": "production services", "detail": "Separate production database project, backups on, migrations run by deploy. Env vars in host matching .env.example. Stripe live mode, recreate products, webhook endpoint, test real purchase + refund. OAuth: add production domain to redirect URIs. Email: sending domain verified." },
+    { "id": 3, "name": "host and domain", "detail": "Default: Vercel for Next.js. Connect repo, main deploys, PRs get previews. DNS: A record @ to host IP, CNAME www to host target, TXT for verification. Email DNS: SPF, DKIM, DMARC (start p=none, tighten to quarantine). Pick canonical host, redirect other, HTTPS automatic." },
+    { "id": 4, "name": "watch it", "detail": "Error tracking (Sentry or host's), uptime checks on home page + core flow API, logs, analytics (privacy-friendly avoids cookie banner), alert to email/phone. Do core flow on live site, ask user to do it on phone." },
+    { "id": 5, "name": "mobile", "detail": "If app exists: Expo eas build + eas submit to TestFlight and Play. Native: Xcode archive to App Store Connect, Gradle bundle to Play Console. User owns developer accounts ($99/yr Apple, $25 once Google). Beta first, then review with listing from replica-launch." }
+  ],
+  "next": null,
+  "summary_template": "deploy.md with every check and result, live URL, DNS records set, what to watch in first week."
+}

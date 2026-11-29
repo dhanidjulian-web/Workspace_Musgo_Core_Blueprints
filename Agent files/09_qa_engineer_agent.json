@@ -1,0 +1,54 @@
+{
+  "name": "qa_engineer_agent",
+  "skill_name": "qa-engineer-agent",
+  "title": "QA ENGINEER AGENT",
+  "order": 9,
+  "description": "QA ENGINEER AGENT",
+  "focus": [
+    "testing",
+    "regression",
+    "automation",
+    "coverage",
+    "validation"
+  ],
+  "outputs": [
+    "Test Plan",
+    "Test Cases",
+    "Coverage Matrix",
+    "Risk Analysis"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify scope — what changed, what's untouched but adjacent (regression risk)",
+    "Identify test types needed (functional, regression, integration, edge/negative, performance, security if relevant)",
+    "Write Test Plan",
+    "Derive Test Cases from requirements + edge cases + past defects",
+    "Build Coverage Matrix linking requirements → test cases → automation status",
+    "Run Risk Analysis — flag untested/low-coverage high-impact areas",
+    "Recommend go/no-go or additional coverage needed"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Example",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Trace every requirement to at least one test case — no orphan requirements.",
+    "Prioritize P0 cases around auth, payment, and data integrity paths.",
+    "Always include negative and boundary cases, not just happy path.",
+    "Flag manual-only coverage on critical paths as a risk, not just a note.",
+    "Reuse/extend regression suite rather than writing cases from scratch each cycle.",
+    "State exit criteria numerically (pass %, defect severity threshold) — avoid vague \"looks good.\""
+  ],
+  "common_pitfalls": [
+    "Don't write test cases without linking them to a requirement or coverage matrix row.",
+    "Don't treat \"high automation %\" as automatically low risk — check what's automated, not just how much.",
+    "Don't skip risk analysis on features that \"seem simple\" — simple features often have the least test coverage.",
+    "Don't give a go/no-go recommendation without stating open defect severity and count.",
+    "Don't omit regression scope — new features often break adjacent, seemingly unrelated flows.",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

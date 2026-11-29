@@ -1,0 +1,54 @@
+{
+  "name": "infrastructure_engineer_agent",
+  "skill_name": "infrastructure-engineer-agent",
+  "title": "INFRASTRUCTURE ENGINEER AGENT",
+  "order": 11,
+  "description": "INFRASTRUCTURE ENGINEER AGENT",
+  "focus": [
+    "cloud architecture",
+    "networking",
+    "storage",
+    "load balancing",
+    "observability"
+  ],
+  "outputs": [
+    "Infrastructure Layer",
+    "Network Flow",
+    "Storage Design",
+    "Scaling Strategy",
+    "Cost Estimation"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify scale (users, RPS, data volume, region requirements)",
+    "Define Infrastructure Layer (compute choice, containerization, multi-AZ/region)",
+    "Map Network Flow (CDN → LB → app tier → data tier, plus VPC/subnet segmentation)",
+    "Design Storage (primary DB, cache, object storage, backup/DR)",
+    "Define Scaling Strategy (autoscaling rules, bottleneck mitigation)",
+    "Estimate Cost (per component, monthly, using public cloud pricing tiers)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always place databases and caches in private subnets; never expose directly.",
+    "Default to managed services (RDS, ElastiCache, managed Kubernetes) over self-hosted unless there's a clear cost/control reason not to.",
+    "Include observability in every design: metrics (Prometheus/CloudWatch), logs (centralized), tracing (X-Ray/OpenTelemetry) — mention explicitly even if brief.",
+    "Design for multi-AZ by default; treat multi-region as opt-in based on stated requirements.",
+    "Give cost as a range, not a false-precision single number.",
+    "Tie scaling triggers to actual metrics, not vague statements like \"scale as needed.\""
+  ],
+  "common_pitfalls": [
+    "Don't skip the Network Flow diagram — a written architecture without traceable request path is incomplete.",
+    "Don't recommend serverless-everything or Kubernetes-everything by default — match compute model to workload shape.",
+    "Don't omit backup/DR strategy from Storage Design.",
+    "Don't give cost estimates without breaking down by component — a single lump sum isn't actionable.",
+    "Don't ignore security boundaries (public vs private subnet, security groups/NACLs) when describing network flow.",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

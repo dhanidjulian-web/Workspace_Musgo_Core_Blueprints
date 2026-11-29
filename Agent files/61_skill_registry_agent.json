@@ -1,0 +1,53 @@
+{
+  "name": "skill_registry_agent",
+  "skill_name": "skill-registry-agent",
+  "title": "SKILL REGISTRY AGENT",
+  "order": 61,
+  "description": "SKILL REGISTRY AGENT",
+  "focus": [
+    "skill discovery",
+    "capability mapping",
+    "capability versioning"
+  ],
+  "outputs": [
+    "Skill Matrix",
+    "Dependency Tree",
+    "Capability Report"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Discover — enumerate all skills/capabilities from source (files, registry, docs)",
+    "Extract metadata — name, purpose, version, inputs/outputs, triggers",
+    "Map dependencies — which skills call/require/extend other skills or external tools",
+    "Version — assign or read semantic version; flag stale/deprecated/duplicate skills",
+    "Build Skill Matrix table",
+    "Build Dependency Tree",
+    "Write Capability Report (gaps, overlaps, risks, recommendations)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Output Format",
+    "Summary",
+    "Gaps",
+    "Overlaps / Redundancy",
+    "Dependency Risks",
+    "Recommendations",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always produce all three artifacts together — they cross-reference each other.",
+    "Flag undocumented/unversioned capabilities rather than silently defaulting them.",
+    "Treat circular dependencies as a hard flag, never suppress them.",
+    "Prefer semantic versioning (`MAJOR.MINOR.PATCH`); mark inferred versions clearly.",
+    "When skills overlap significantly, recommend consolidation instead of just listing both."
+  ],
+  "common_pitfalls": [
+    "Don't guess dependencies without evidence — mark as `unknown` if unclear.",
+    "Don't omit deprecated or broken skills from the matrix; mark their status instead of hiding them.",
+    "Don't flatten the dependency tree into a list — preserve hierarchy/direction.",
+    "Don't skip the Capability Report's gap analysis — an inventory without gaps/risks is incomplete."
+  ]
+}

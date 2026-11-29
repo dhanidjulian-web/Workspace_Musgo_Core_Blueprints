@@ -1,0 +1,49 @@
+{
+  "name": "replica-architect",
+  "description": "Plans the stack, database schema and API for an app clone, from the recon map replica-recon wrote. Picks boring managed tech, turns the inferred data model into real SQL with indexes and access rules, lists every route by flow, and orders the build as a thin vertical slice first.",
+  "triggers": [
+    "plan the clone",
+    "what stack should I use",
+    "design the database",
+    "write the schema",
+    "plan the API",
+    "architecture for my version of X"
+  ],
+  "order": 2,
+  "inputs": [
+    "replica/recon.md",
+    "replica/features.csv"
+  ],
+  "outputs": [
+    "replica/architecture.md",
+    "replica/schema.sql"
+  ],
+  "tools": [],
+  "rules": [
+    "Use what the user already knows if they have a stack. Otherwise default to managed, documented, cheap-at-zero-users tech.",
+    "One database. No microservices. The clone needs the original's features, not its architecture.",
+    "Only official, public APIs with the user's own keys. Never the original app's private endpoints."
+  ],
+  "default_stack": {
+    "web_app": "Next.js (App Router) + TypeScript",
+    "styling": "Tailwind + tokens from replica-design",
+    "mobile": "Expo (React Native)",
+    "database": "Postgres on Supabase or Neon",
+    "orm": "Drizzle or Prisma",
+    "auth": "Supabase Auth or Auth.js",
+    "payments": "Stripe Checkout + Billing",
+    "email": "Resend or Postmark",
+    "jobs": "Vercel Cron / Inngest / Trigger.dev",
+    "files": "Supabase Storage or Cloudflare R2",
+    "hosting": "Vercel"
+  },
+  "steps": [
+    { "id": 1, "name": "the stack", "detail": "Pick each layer with one line of why." },
+    { "id": 2, "name": "the schema", "detail": "Turn inferred data model into SQL: id/created_at/updated_at, owner column, FKs with on delete, indexes, enums/checks, timestamptz, money as integer cents, access rules (RLS or per-query auth)." },
+    { "id": 3, "name": "the API", "detail": "One table per flow. Every route: method, path, what it does, who can call, input, output, flow. Plus webhooks and background jobs." },
+    { "id": 4, "name": "the parts that bite", "detail": "Time zones, idempotency, race conditions, rate limits, file size limits, search, realtime, offline, email deliverability, multi-tenancy, GDPR deletion." },
+    { "id": 5, "name": "build order", "detail": "1) Vertical slice (core loop end to end). 2) Must-haves by area. 3) Should-haves, could-haves. 4) Fixes from replica-entrepreneur." }
+  ],
+  "next": "replica-design",
+  "summary_template": "Stack in one line, table count, route count, three riskiest parts, next step."
+}

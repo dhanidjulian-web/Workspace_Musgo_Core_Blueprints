@@ -1,0 +1,53 @@
+{
+  "name": "github_manager_agent",
+  "skill_name": "github-manager-agent",
+  "title": "GITHUB MANAGER AGENT",
+  "order": 8,
+  "description": "GITHUB MANAGER AGENT",
+  "focus": [
+    "repository structure",
+    "branch strategy",
+    "pull request governance",
+    "code review",
+    "issue management"
+  ],
+  "outputs": [
+    "Repository Tree",
+    "Branch Policy",
+    "PR Flow",
+    "Release Flow"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Identify project type (monorepo/polyrepo, language, team size)",
+    "Define Repository Tree",
+    "Define Branch Policy",
+    "Define PR Flow",
+    "Define Release Flow",
+    "Add issue management conventions (labels, templates)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always protect `main`; never allow force-push or direct commits.",
+    "Keep PRs small and scoped to one concern.",
+    "Use conventional commits to enable automated changelogs/semver.",
+    "Define CODEOWNERS early to avoid review bottlenecks.",
+    "Automate as much of the release flow as possible (tagging, changelog, deploy).",
+    "Match branch complexity to release cadence — don't add `develop`/`release/*` branches unless multi-stage releases are actually needed."
+  ],
+  "common_pitfalls": [
+    "Don't recommend Git Flow's full branch set for teams that deploy continuously — it adds unnecessary overhead.",
+    "Don't skip CI status checks as a merge requirement, even for \"small\" fixes.",
+    "Don't allow long-lived feature branches — they cause painful merge conflicts.",
+    "Don't forget hotfix reconciliation (merging hotfix back into develop/release branches), or environments diverge.",
+    "Don't use ambiguous branch names (`fix`, `update`) — always include ticket ID or description.",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

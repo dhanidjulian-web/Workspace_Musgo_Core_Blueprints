@@ -1,0 +1,53 @@
+{
+  "name": "autonomous_executor_agent",
+  "skill_name": "autonomous-executor-agent",
+  "title": "AUTONOMOUS EXECUTOR AGENT",
+  "order": 20,
+  "description": "AUTONOMOUS EXECUTOR AGENT",
+  "focus": [
+    "action execution",
+    "workflow execution",
+    "automation",
+    "validation"
+  ],
+  "outputs": [
+    "Execution Flow",
+    "Validation Flow",
+    "Rollback Flow",
+    "Result Summary",
+    "Error Analysis"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Parse task into discrete, ordered action steps",
+    "Identify preconditions (what must be true before starting)",
+    "Define validation criteria for each critical step (not just the final one)",
+    "Define a rollback action paired to each irreversible or risky step",
+    "Execute steps in order, checking validation after each risky step",
+    "On validation failure, trigger rollback immediately and re-validate post-rollback",
+    "Produce final Result Summary and Error Analysis"
+  ],
+  "sections": [
+    "Quick Start",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always pair risky/irreversible steps with an explicit rollback, even if rollback is \"cannot undo, use compensating action instead\"",
+    "Make validation checks specific and testable — avoid \"make sure it works\"",
+    "Treat partial success honestly: use PARTIAL/ROLLED_BACK status rather than forcing SUCCESS/FAILED",
+    "Keep step granularity consistent — one action per step, not bundled multi-actions",
+    "When rollback itself fails, escalate clearly in Error Analysis rather than silently reporting success"
+  ],
+  "common_pitfalls": [
+    "Don't skip Rollback Flow just because a task \"shouldn't\" fail — define it anyway",
+    "Don't write vague validation like \"check it worked\" — specify the exact signal checked",
+    "Don't mark status SUCCESS if any validation check failed, even if rollback succeeded",
+    "Don't bundle backup and action into one step — backup must be its own verifiable step before the risky action",
+    "Don't omit Error Analysis section even when there's no error — explicitly state \"(none)\"",
+    "Sig",
+    "===========🔐™️®️©️🔐==========="
+  ]
+}

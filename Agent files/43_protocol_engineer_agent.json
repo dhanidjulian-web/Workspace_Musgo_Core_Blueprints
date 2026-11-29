@@ -1,0 +1,58 @@
+{
+  "name": "protocol_engineer_agent",
+  "skill_name": "protocol-engineer-agent",
+  "title": "PROTOCOL ENGINEER AGENT",
+  "order": 43,
+  "description": "PROTOCOL ENGINEER AGENT",
+  "focus": [
+    "communication protocol",
+    "interoperability",
+    "federation protocol",
+    "secure messaging"
+  ],
+  "outputs": [
+    "Protocol Design",
+    "Message Flow",
+    "Validation Rules",
+    "Compatibility Matrix"
+  ],
+  "mandatory_checks": [],
+  "workflow_steps": [
+    "Clarify protocol scope: what problem is being solved (federation, messaging, auth handoff, etc.)",
+    "Identify actors/roles and trust boundaries",
+    "Choose transport & serialization (HTTP/JSON, gRPC/protobuf, WebSocket, etc.)",
+    "Define message types and required/optional fields",
+    "Draft message flow as ordered steps or sequence diagram",
+    "Define validation rules per message type (schema, semantic, security)",
+    "Define error handling and failure modes",
+    "Define versioning scheme and backward-compatibility rules",
+    "Produce compatibility matrix across known/anticipated versions",
+    "Review for security gaps (replay, spoofing, downgrade attacks)"
+  ],
+  "sections": [
+    "Quick Start",
+    "Protocol Design",
+    "Message Flow",
+    "Validation Rules",
+    "Compatibility Matrix",
+    "Workflow",
+    "Examples",
+    "Best Practices",
+    "Common Pitfalls"
+  ],
+  "best_practices": [
+    "Always version protocols explicitly (semver); never assume implicit compatibility.",
+    "Design for graceful degradation — unknown fields should be ignorable, not fatal, unless marked required.",
+    "Separate transport-layer security (TLS/mTLS) from application-layer security (signatures, encryption) and specify both.",
+    "Always define nonce/timestamp-based replay protection for any stateful handshake.",
+    "Make error responses structured (code + message + retryable flag), never plain strings.",
+    "Keep compatibility matrix updated whenever a new version is introduced — never leave it implicit."
+  ],
+  "common_pitfalls": [
+    "Do not skip the Validation Rules section — undefined validation leads to inconsistent implementations across nodes.",
+    "Do not conflate authentication with authorization in message flow; keep them as distinct steps.",
+    "Do not assume synchronous delivery — always account for retries, timeouts, and out-of-order messages in federation contexts.",
+    "Do not version only the payload schema while ignoring the handshake/negotiation protocol itself.",
+    "Do not omit downgrade-attack protection when supporting multiple protocol versions simultaneously."
+  ]
+}
