@@ -1,0 +1,46 @@
+{
+  "session": "security_kb_tahap5_2026-11-29",
+  "head_local": "ebe767b2b4427411a5f7c293f666b9d15396b344",
+  "head_server_ls_remote": "ebe767b2b4427411a5f7c293f666b9d15396b344",
+  "ahead": 0, "behind": 0,
+  "commit": "ebe767b",
+  "push_range": "aeb1122..ebe767b",
+  "commit_verified": true,
+  "push_verified": true,
+  "files_committed": 3,
+  "pyc_in_origin": 0,
+  "koreksi_laporan_sendiri": "giliran lalu klaim commit GAGAL — SALAH. Percobaan 1 (-m) gagal di shell exit 2 SEBELUM git jalan; percobaan 2 (-F) berhasil commit+push. Kesimpulan diambil dari error percobaan pertama tanpa cek output kedua.",
+  "temuan_pola_ke4": "korpus 4 = 21 file md semua potongan korpus sama (PART 20-24), bukan spesifikasi",
+  "modul": "security_domain/layer_13_security_networking/enterprise_scanner/",
+  "scanner_count": 5,
+  "rule_count": 38,
+  "scanners": {"secret": 9, "insecure": 9, "privilege": 8, "sandbox": 7, "orchestration": 7},
+  "api": ["scan_text", "scan_file", "scan_tree"],
+  "fail_closed_jalur": 6,
+  "positif_palsu_diperbaiki": 3,
+  "jebakan_halus": "dash-dash penanda komentar membuat PEM private key lolos",
+  "uji": {"total": 36, "hasil": "36/36 PASS", "arah": ["positif", "negatif"]},
+  "hasil_repo_nyata": {
+    "sebelum": {"total": 14, "critical": 4, "high": 7, "medium": 3, "positif_palsu": 11},
+    "sesudah": {"total": 3, "critical": 0, "high": 0, "medium": 3, "nyata": 3},
+    "lokasi_nyata": [
+      "services/entitlement_gate.py:284",
+      "services/musgo_router/client.py:125",
+      "cognitive_domain/rag_engine/rag_engine.py:175"
+    ]
+  },
+  "bug_internal": "ScanResult.clean KeyError pada 'clean' saat tidak ada temuan",
+  "regresi": "TOTAL 1055 PASS 1055 FAIL 0 IMPORT-ERROR 0",
+  "delta_suite": "+36 (1019 -> 1055)",
+  "pelajaran_baru": [
+    "pesan commit dengan kurung/karakter shell WAJIB lewat -F file, bukan -m",
+    "dua percobaan berurutan: periksa output KEDUA sebelum menyimpulkan status"
+  ],
+  "sisa": [
+    "8 validator korpus 4 BELUM",
+    "4 policy + 4 report BELUM dipetakan",
+    "README scanner BELUM",
+    "3 temuan except:pass BELUM diperbaiki",
+    "scanner BELUM disambung ke gateway/CI"
+  ]
+}

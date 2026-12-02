@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-26",
+  "sandbox": "kai-android-proot",
+  "ssh": {"method": "ed25519", "key": "musgo-auto-agent", "verified": true, "pat_active": false},
+  "repos": {
+    "musgo_os_2in1": {"path": "/root/MusGo-OS_2in1", "head": "38bed0a", "origin_main": "38bed0a", "branch": "main", "dirty": 0, "tracked": 6304, "size_mb": 108, "remote": "git@github.com:dhanidjulian-web/MusGo-OS_2in1.git"},
+    "workspace_blueprints": {"path": "/root/ws_clone", "head": "3a09b3a", "files": 5876, "size_mb": 269, "remote": "git@github.com:dhanidjulian-web/Workspace_Musgo_Core_Blueprints.git", "clone_method": "depth1"}
+  },
+  "projects_path_failure": {"root_cause": "android blocks link()/linkat(); proot emulates via symlink; /root/projects rejects symlink", "dir_mode": "771", "dir_gid": 1015, "chmod_ineffective": true},
+  "git_config": {"user_name": "dhanidjulian", "user_email": "245484726+dhanidjulian-web@users.noreply.github.com"},
+  "pending": ["9router migration phase 3-5", "verify 38bed0a contains e7279f6"]
+}

@@ -1,0 +1,31 @@
+{
+ "event": "clawchat_session_closed",
+ "date": "2026-12-03",
+ "decision": "REJECTED_BY_FOUNDER",
+ "identity_state": "DELETED_BY_OWNER",
+ "evidence": {
+  "permissions": "code 401 session revoked",
+  "moments": 0,
+  "processes": 0,
+  "sockets": 0,
+  "autostart_entries": 0,
+  "repo_claw_files": 0
+ },
+ "repair_code": "TGC6SWWE",
+ "repair_code_redeemed": false,
+ "repair_code_status": "pending",
+ "root_cause": "proses tidak hidup antar-giliran (proot tanpa systemd/cron)",
+ "connection_was": "HEALTHY (WS 101 + hello-ok + message.ack + REST code 0)",
+ "tier": {
+  "reached": 2,
+  "ceiling": 2,
+  "headless": true,
+  "mcp": true,
+  "permission_hook": false,
+  "session_line": false
+ },
+ "repo_head": "ec48e35",
+ "repo_dirty_files": 8,
+ "repo_touched": false,
+ "artifacts": "/root/clawchat/ (tidak aktif, tidak dihapus)"
+}

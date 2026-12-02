@@ -1,0 +1,34 @@
+{
+  "ts": "2026-11-26T22:50:00+07:00",
+  "event": "github_pat_verified",
+  "token_masked": "SI_SECRET_****Z3R",
+  "token_file": "/root/.secrets/github_pat_musgo",
+  "token_file_mode": "600",
+  "token_type": "classic_pat",
+  "account": "dhanidjulian-web",
+  "account_id": 245484726,
+  "scopes_broad": true,
+  "repo": "dhanidjulian-web/MusGo-OS_2in1",
+  "repo_private": true,
+  "repo_size_kb": 15864,
+  "local_path": "/root/MusGo-OS_2in1",
+  "local_remote": "git@github.com:dhanidjulian-web/MusGo-OS_2in1.git",
+  "head": "38bed0ac94a881ae3b442c655f0fdaa27c585150",
+  "tree_clean": true,
+  "tests": {
+    "api_user": 200,
+    "api_repo": 200,
+    "ls_remote": "ok",
+    "fetch": "ok",
+    "push_dryrun": "ok",
+    "ssh": "ok"
+  },
+  "leak_check": {
+    "git_config_token": 0,
+    "argv_token": 0,
+    "credential_helper": "unset"
+  },
+  "helper": "/root/.secrets/git-auth-env.sh",
+  "recommendation": "rotate token after session (broad scopes) or move to fine-grained PAT",
+  "result": "SUCCESS"
+}

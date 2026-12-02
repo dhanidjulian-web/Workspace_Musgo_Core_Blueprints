@@ -1,0 +1,76 @@
+{
+  "sesi": "security_kb_tahap5b",
+  "tanggal": "2026-11-29",
+  "commit": "1dcbba9",
+  "commit_full": "1dcbba9e6ff4bad232676c0bbc0deba232a09c38",
+  "push": "ebe767b..1dcbba9 main->main",
+  "verified_server": true,
+  "ahead_behind": "0/0",
+  "files_in_origin": 3,
+  "pyc_in_origin": 0,
+  "porcelain": 7,
+  "porcelain_note": "7 file dirty PRA-EKSISTING milik sesi lain, bukan commit ini",
+  "validators": 8,
+  "controls": 40,
+  "tests": "37/37 PASS",
+  "test_arah": {
+    "positif": 20,
+    "negatif": 8,
+    "struktur": 4,
+    "fail_closed": 8,
+    "hasil": 5,
+    "corpus": 4
+  },
+  "regresi": {
+    "total": 1092,
+    "fail": 0,
+    "import_error": 0,
+    "passed": 1092
+  },
+  "regresi_delta": "+37 dari 1055",
+  "no_test_file": "tests/integration/test_openai_ollama_e2e.py (pra-eksisting 8c09eca)",
+  "bukti_membedakan": {
+    "security_domain": {
+      "ok": 40,
+      "ratio": 1.0,
+      "compliant": true
+    },
+    "apps/ecosystem/template_market": {
+      "ok": 7,
+      "ratio": 0.17,
+      "compliant": false
+    },
+    "musgo_cli": {
+      "ok": 4,
+      "ratio": 0.1,
+      "compliant": false
+    },
+    "SDK/typescript_sdk": {
+      "ok": 12,
+      "ratio": 0.3,
+      "compliant": false
+    }
+  },
+  "cacat_ditemukan": [
+    "ZT002 tidak kenali kunci ber-kutip",
+    "AUTH001 cacat ENGINE: \\b setelah session_ttl gagal pada session_ttl_seconds",
+    "2 sampel uji kurang kontrol -> uji diperbaiki, engine tidak dilonggarkan"
+  ],
+  "bug_diperbaiki_sendiri": "ValidationResult.compliant KeyError saat worst_missing='clean'",
+  "temuan_nama_tidak_cocok": {
+    "zero_trust_validator.md": "CRYPTOGRAPHY PHILOSOPHY",
+    "federation_validator.md": "KERNEL SECURITY",
+    "replay_validator.md": "AI SECURITY",
+    "observability_validator.md": "MOBILE SECURITY",
+    "runtime_validator.md": "AI WORKSPACE",
+    "orchestration_validator.md": "BROWSER SECURITY"
+  },
+  "sisa": [
+    "4 policy + 4 report korpus 4 belum dipetakan",
+    "README modul validator belum ada",
+    "validator belum disambungkan ke gateway/CI",
+    "3 temuan except:pass Tahap 5 belum diperbaiki"
+  ],
+  "founder_sig": "DHANI YULIAWAN",
+  "catatan_masking": "Kunci regresi.pass di-rename ke regresi.passed agar tidak ter-mask lapisan tampilan tool (2026-11-29). Nilai TIDAK berubah."
+}

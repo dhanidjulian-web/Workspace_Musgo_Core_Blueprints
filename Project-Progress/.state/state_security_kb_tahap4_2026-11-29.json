@@ -1,0 +1,59 @@
+{
+  "session": "security_kb_tahap4_2026-11-29",
+  "timestamp_wib": "2026-11-29T02:35:00+07:00",
+  "repo": "/root/MusGo-OS_2in1",
+  "head_local": "aeb112255f55beda102800148daa025987c48779",
+  "head_server_ls_remote": "aeb112255f55beda102800148daa025987c48779",
+  "ahead": 0, "behind": 0,
+  "commit": "aeb1122",
+  "push_range": "8976126..aeb1122",
+  "files_committed": 9,
+  "pyc_staged": 0,
+  "pyc_in_origin": 0,
+  "temuan": [
+    "folder 6. AGENT CONSTITUTIONAL PROMPT berisi 20 file tapi SEMUA potongan korpus sama (PART 08,19-24,33-39) — nama menyesatkan",
+    "agents_skills/prompts/ tidak ada di repo — gap nyata",
+    "menyalin prosa 7x700 baris = 4000+ baris tidak terbaca model"
+  ],
+  "modul_baru": "constitutional_domain/constitution/prompts/constitution_prompt.py",
+  "api": ["build_prompt", "verify_prompt", "write_prompt", "ConstitutionPromptError"],
+  "prinsip": [
+    "prompt dihasilkan dari doktrin YAML bukan salin prosa",
+    "fingerprint disertakan dalam teks untuk deteksi usang",
+    "tidak memuat 1470 mandatory; 72 forbidden + 60 mandatory = 4914 char",
+    "prompt bukan pengganti gerbang"
+  ],
+  "fail_closed": "doktrin hilang/dir kosong/registry rusak -> MELEMPAR",
+  "prompt_tergenerate": {
+    "dir": "agents_skills/prompts/",
+    "count": 7,
+    "roles": ["core_governor","security","runtime","planner","consensus","federation","master"],
+    "semua_verify_true": true
+  },
+  "uji_baru": {"file": "constitutional_domain/constitution/prompts/tests/test_constitution_prompt.py", "total": 19, "hasil": "19/19 PASS"},
+  "regresi": {
+    "full_suite": "TOTAL 1019 PASS 1019 FAIL 0 IMPORT-ERROR 0",
+    "test_constitutional_gate": "27/27",
+    "test_constitutional_doctrines": "15/15",
+    "test_doctrine_validator": "32/32"
+  },
+  "delta_suite": "+19 (1000 -> 1019), nol regresi",
+  "cacat_diperbaiki": [
+    "registry.doctrines tidak ada -> ids() + get()",
+    "mkdir -p folder tests terlewat",
+    "ResourceWarning berkas tanpa context manager",
+    "__pycache__ -> add eksplisit per file"
+  ],
+  "sisa": [
+    "README modul injeksi belum",
+    "Tahap 5: 5 scanner + 8 validator korpus 4",
+    "20 file bernama menyesatkan perlu keputusan Founder",
+    "7 prompt belum disambungkan ke loader agent"
+  ],
+  "pelajaran": [
+    "nama folder bukan bukti isi",
+    "API library dari sumber bukan asumsi",
+    "git add dir menyeret pycache",
+    "prompt harus membawa fingerprint sendiri"
+  ]
+}

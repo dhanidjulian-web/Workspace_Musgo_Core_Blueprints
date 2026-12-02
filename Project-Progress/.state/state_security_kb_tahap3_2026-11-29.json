@@ -1,0 +1,33 @@
+{
+  "session": "security_kb_tahap3_2026-11-29",
+  "timestamp_wib": "2026-11-29T02:20:00+07:00",
+  "repo": "/root/MusGo-OS_2in1",
+  "head_local": "8976126ed8e85099e7eefd654a232df7c6a43b10",
+  "head_server_ls_remote": "8976126ed8e85099e7eefd654a232df7c6a43b10",
+  "ahead": 0, "behind": 0,
+  "commit": "8976126",
+  "push_range": "2da15a8..8976126",
+  "porcelain_count": 7,
+  "porcelain_note": "7 file dirty PRA-EKSISTING milik sesi lain",
+  "files_committed": 2,
+  "pyc_staged": 0,
+  "temuan": "Tahap 3 sudah ada sejak 73e472e; gap nyata = doktrin T2 tidak dipakai",
+  "perubahan": [
+    "import DoctrineRegistry",
+    "flag MUSGO_CONSTITUTIONAL_DOCTRINES default ON",
+    "check(): lint doktrin setelah MCL APPROVED",
+    "verdict jujur DENIED saat MCL lolos tapi doktrin tolak",
+    "status(): laporkan doctrines count+fingerprint"
+  ],
+  "fail_closed_jalur": 3,
+  "uji_baru": {"file": "tests/integration/test_constitutional_doctrines.py", "total": 15, "hasil": "15/15 PASS"},
+  "regresi": {
+    "test_constitutional_gate": "27/27 PASS",
+    "test_doctrine_validator": "32/32 PASS",
+    "full_suite": "TOTAL 1000 PASS 1000 FAIL 0 IMPORT-ERROR 0"
+  },
+  "delta_suite": "+15 (985 -> 1000), nol regresi",
+  "cacat_diperbaiki": ["List belum di-import (py_compile lolos, NameError runtime)", "test_12 salah asumsi available None vs False"],
+  "sisa": ["README gate belum sebut lapisan doktrin", "Tahap 4: 7 prompt agents", "Tahap 5: 5 scanner korpus 4"],
+  "pelajaran": ["git ls-files + git log sebelum membangun modul", "py_compile lolos != kode jalan", "uji kontras ON vs OFF bukti terkuat"]
+}
