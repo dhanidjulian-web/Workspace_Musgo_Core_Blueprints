@@ -1,0 +1,40 @@
+{
+  "ts": "2026-12-03T07:11:29+07:00",
+  "mode": "VERIFIED-LIVE",
+  "result": "DETAK_JANTUNG_OK",
+  "ws_root": 17,
+  "idx": {
+    "INDEX.md": 364722,
+    "AGENT_INDEX.md": 191684,
+    "INDEX_AGENTS_SKILLS.md": 9443
+  },
+  "repo": {
+    "path": "/root/MusGo-OS_2in1",
+    "head": "b54c0cd",
+    "origin": "b54c0cd",
+    "dirty": 0,
+    "tracked": 6524
+  },
+  "drift": "SAH 7 commit (ebe767b->b54c0cd): security backlog T-03/T-04/T-08, CI fix, Fase 4 hapus alias 9router",
+  "live": {
+    "mcl": "13/13 PASS",
+    "port20128": "musgo_router ok:true",
+    "scanner": "structure lengkap"
+  },
+  "sms": {
+    "count": 14,
+    "phishing": [
+      1341
+    ],
+    "other": "spam promo"
+  },
+  "open": [
+    "MUSGO_ROUTER_API_KEY belum diset",
+    "autostart VPS S1 menuju S16",
+    "3 unit systemd vaporware",
+    "MUSGO_SCHEDULER_ENABLED",
+    "scanner 8 validator",
+    "audit 2589 fitur",
+    "enforcement tier runtime"
+  ]
+}

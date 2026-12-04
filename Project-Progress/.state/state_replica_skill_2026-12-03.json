@@ -1,0 +1,20 @@
+{
+ "ts": "2026-12-03T19:05+07:00",
+ "commit": "aba2e03",
+ "head": "aba2e03",
+ "server": "aba2e03",
+ "ahead_behind": "0/0",
+ "zip_deleted": true,
+ "files_extracted": 39,
+ "dirs": 14,
+ "zip_entries": 53,
+ "license": "MIT (c) 2026 Jake Schincariol",
+ "is_founder_ip": false,
+ "patent_excluded": true,
+ "provenance_added": true,
+ "pyc": 0,
+ "agents_json_still": 82,
+ "agents_md_still": 0,
+ "tracked_total": 6577,
+ "status": "DONE_VERIFIED"
+}

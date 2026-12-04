@@ -1,0 +1,29 @@
+{
+ "ts": "2026-12-03T18:50+07:00",
+ "commit": "2555715",
+ "head": "2555715",
+ "server": "2555715",
+ "ahead_behind": "0/0",
+ "json": 82,
+ "md_remaining": 0,
+ "json_invalid": 0,
+ "pyc": 0,
+ "backup_md": 70,
+ "schema_keys": [
+  "name",
+  "skill_name",
+  "title",
+  "order",
+  "description",
+  "focus",
+  "outputs",
+  "mandatory_checks",
+  "workflow_steps",
+  "sections",
+  "best_practices",
+  "common_pitfalls"
+ ],
+ "code_loaders_broken": 0,
+ "side_finding": "packs/ hilang dari disk (aman di HEAD); kategori skill/ untracked mtime 26 Nov = rename packs, bukan sesi ini",
+ "status": "DONE_VERIFIED"
+}
